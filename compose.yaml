@@ -1,0 +1,40 @@
+name: jobtrack-laravel
+services:
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:8173:8000'
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: jobtrack
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: jobtrack
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "jobtrack"]
+      interval: 3s
+      retries: 15
+  dbtest:
+    profiles: [test]
+    image: postgres:18
+    environment:
+      POSTGRES_USER: jobtrack
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: jobtrack_test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "jobtrack"]
+      interval: 3s
+      retries: 15
+volumes:
+  vendor:
+  pgdata:
