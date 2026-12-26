@@ -1,0 +1,1404 @@
+[
+  {
+    "name": "users",
+    "purpose": "Lưu tài khoản, quyền truy cập và múi giờ cá nhân.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "name",
+        "varchar(255)",
+        "NN",
+        "Tên hiển thị"
+      ],
+      [
+        "email",
+        "varchar(255)",
+        "NN, UNIQUE",
+        "Email chuẩn hóa"
+      ],
+      [
+        "email_verified_at",
+        "timestamptz",
+        "NULL",
+        "Lần xác minh thành công"
+      ],
+      [
+        "password",
+        "varchar(255)",
+        "NULL",
+        "Mật khẩu đã băm"
+      ],
+      [
+        "remember_token",
+        "varchar(100)",
+        "NULL",
+        "Mã ghi nhớ đăng nhập của Laravel"
+      ],
+      [
+        "role",
+        "varchar(255)",
+        "NN, CHECK",
+        "candidate hoặc admin"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "active, suspended, pending_deletion hoặc deleted"
+      ],
+      [
+        "timezone",
+        "varchar(255)",
+        "NN",
+        "Múi giờ IANA, mặc định Asia/Ho_Chi_Minh"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ],
+      [
+        "deleted_at",
+        "timestamptz",
+        "NULL",
+        "Thời điểm xóa mềm"
+      ]
+    ],
+    "rules": "Duy nhất theo email viết thường đã bỏ khoảng trắng hai đầu. Chỉ cho phép thiếu mật khẩu khi đã liên kết OAuth. Migration hiện tại bắt buộc mật khẩu và bổ sung remember_token để hỗ trợ phiên đăng nhập. Khóa tài khoản phải thu hồi phiên.",
+    "model": "User"
+  },
+  {
+    "name": "password_reset_tokens",
+    "purpose": "Giữ mã đặt lại mật khẩu dùng một lần.",
+    "fields": [
+      [
+        "email",
+        "varchar(255)",
+        "NN, PK",
+        "Email nhận liên kết"
+      ],
+      [
+        "token",
+        "varchar(255)",
+        "NN",
+        "Mã đặt lại đã băm"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Mốc tính thời hạn"
+      ]
+    ],
+    "rules": "Liên hệ với users qua email chuẩn hóa, không đặt khóa ngoại. Hủy mã sau khi dùng hoặc đổi email. Đề xuất bắt buộc created_at để xét hạn, migration hiện cho phép NULL.",
+    "model": "Password Broker của Laravel"
+  },
+  {
+    "name": "oauth_identities",
+    "purpose": "Liên kết danh tính bên ngoài với tài khoản.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "provider",
+        "varchar(255)",
+        "NN",
+        "Tên nhà cung cấp"
+      ],
+      [
+        "subject",
+        "varchar(255)",
+        "NN",
+        "Định danh ổn định từ nhà cung cấp"
+      ],
+      [
+        "last_login_at",
+        "timestamptz",
+        "NN",
+        "Lần xác thực gần nhất"
+      ]
+    ],
+    "rules": "Đề xuất UNIQUE(provider, subject). Không tự gộp theo email hoặc gỡ cách đăng nhập cuối cùng.",
+    "model": "OAuthIdentity"
+  },
+  {
+    "name": "applications",
+    "purpose": "Đại diện một lần ứng tuyển vào một vị trí.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "company",
+        "varchar(250)",
+        "NN, CHECK",
+        "Tên công ty, không toàn khoảng trắng"
+      ],
+      [
+        "position",
+        "varchar(250)",
+        "NN, CHECK",
+        "Vị trí, không toàn khoảng trắng"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "Saved, Applied, Screening, Interview, Offer, Rejected hoặc Withdrawn"
+      ],
+      [
+        "url",
+        "text",
+        "NULL",
+        "Đường dẫn gốc"
+      ],
+      [
+        "normalized_url",
+        "text",
+        "NULL, ≤2048 byte",
+        "URL dùng đối chiếu trùng"
+      ],
+      [
+        "source",
+        "varchar(255)",
+        "NULL",
+        "Nguồn tuyển dụng"
+      ],
+      [
+        "source_normalized",
+        "varchar(255)",
+        "NULL",
+        "Nguồn đã chuẩn hóa"
+      ],
+      [
+        "job_code",
+        "varchar(255)",
+        "NULL",
+        "Mã tin ở nguồn"
+      ],
+      [
+        "job_code_normalized",
+        "varchar(255)",
+        "NULL",
+        "Mã tin chuẩn hóa"
+      ],
+      [
+        "location",
+        "varchar(255)",
+        "NULL",
+        "Nơi làm việc"
+      ],
+      [
+        "work_mode",
+        "varchar(255)",
+        "NULL",
+        "Hình thức làm việc"
+      ],
+      [
+        "job_description",
+        "text",
+        "NULL",
+        "Mô tả công việc"
+      ],
+      [
+        "salary_text",
+        "varchar(255)",
+        "NULL",
+        "Nguyên văn mức lương"
+      ],
+      [
+        "salary_min",
+        "numeric(16,2)",
+        "NULL, ≥0",
+        "Cận dưới theo migration"
+      ],
+      [
+        "salary_max",
+        "numeric(16,2)",
+        "NULL, ≥0",
+        "Cận trên theo migration"
+      ],
+      [
+        "currency",
+        "varchar(3)",
+        "NULL",
+        "Mã tiền tệ của lương"
+      ],
+      [
+        "period",
+        "varchar(255)",
+        "NULL",
+        "Kỳ trả lương"
+      ],
+      [
+        "applied_at",
+        "date",
+        "NULL, CHECK",
+        "Ngày nộp theo địa phương"
+      ],
+      [
+        "deadline_at",
+        "timestamptz",
+        "NULL",
+        "Hạn ứng tuyển"
+      ],
+      [
+        "next_action",
+        "varchar(255)",
+        "NULL",
+        "Việc tiếp theo"
+      ],
+      [
+        "next_action_at",
+        "timestamptz",
+        "NULL",
+        "Hạn thực hiện"
+      ],
+      [
+        "notes",
+        "text",
+        "NULL",
+        "Ghi chú cá nhân"
+      ],
+      [
+        "version",
+        "integer",
+        "NN, >0",
+        "Số phiên bản để kiểm tra khi ghi"
+      ],
+      [
+        "history_complete",
+        "boolean",
+        "NN, =true mặc định",
+        "Có đủ lịch sử để phân tích"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ],
+      [
+        "deleted_at",
+        "timestamptz",
+        "NULL",
+        "Thời điểm xóa mềm"
+      ]
+    ],
+    "rules": "UNIQUE(user_id, id). Với tin chưa xóa thuộc Saved, Applied, Screening hoặc Interview, chặn URL trùng hoặc cặp nguồn và mã trùng trong cùng tài khoản. Hai chỉ mục tra cứu lần lượt theo (user_id, status, updated_at, id) và (user_id, applied_at). Nếu có số lương phải có tiền tệ, kỳ trả và cận dưới không vượt cận trên.",
+    "model": "Application"
+  },
+  {
+    "name": "application_events",
+    "purpose": "Ghi các mốc lịch sử và hiệu chỉnh của hồ sơ.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "application_id",
+        "uuid",
+        "NN, FK kép→applications",
+        "Hồ sơ cùng chủ"
+      ],
+      [
+        "seq",
+        "integer",
+        "NN, >0",
+        "Thứ tự trong hồ sơ"
+      ],
+      [
+        "event_key",
+        "uuid",
+        "NN",
+        "Mã chống ghi lặp sự kiện"
+      ],
+      [
+        "kind",
+        "varchar(255)",
+        "NN, CHECK",
+        "created, submitted, status_changed, response_received, trashed, restored hoặc correction"
+      ],
+      [
+        "from_status",
+        "varchar(255)",
+        "NULL, CHECK",
+        "Trạng thái trước"
+      ],
+      [
+        "to_status",
+        "varchar(255)",
+        "NULL, CHECK",
+        "Trạng thái sau"
+      ],
+      [
+        "effective_date",
+        "date",
+        "NULL",
+        "Ngày có hiệu lực"
+      ],
+      [
+        "corrects_id",
+        "uuid",
+        "NULL, FK kép, UNIQUE",
+        "Mốc được sửa đúng một lần"
+      ],
+      [
+        "reason",
+        "text",
+        "NULL, CHECK",
+        "Lý do hiệu chỉnh"
+      ],
+      [
+        "occurred_at",
+        "timestamptz",
+        "NN",
+        "Lúc nghiệp vụ xảy ra"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ]
+    ],
+    "rules": "Duy nhất theo (application_id, seq), (user_id, event_key) và (application_id, id). FK (application_id, corrects_id) tham chiếu (application_id, id) trong chính bảng. Mốc correction cần bản gốc và lý do. Mốc submitted cần ngày nộp. Tra cứu theo (user_id, application_id, occurred_at).",
+    "model": "ApplicationEvent"
+  },
+  {
+    "name": "interviews",
+    "purpose": "Mỗi bản ghi là một cuộc hẹn thuộc một vòng phỏng vấn.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "application_id",
+        "uuid",
+        "NN, FK→applications",
+        "Hồ sơ dự phỏng vấn"
+      ],
+      [
+        "title",
+        "varchar(255)",
+        "NN",
+        "Tên vòng"
+      ],
+      [
+        "starts_at",
+        "timestamptz",
+        "NN",
+        "Lúc bắt đầu"
+      ],
+      [
+        "timezone",
+        "varchar(255)",
+        "NN",
+        "Múi giờ IANA nơi hẹn"
+      ],
+      [
+        "duration_minutes",
+        "integer",
+        "NN, >0",
+        "Thời lượng theo phút"
+      ],
+      [
+        "format",
+        "varchar(255)",
+        "NN, CHECK",
+        "Online, Phone, On-site hoặc Other"
+      ],
+      [
+        "location",
+        "varchar(2048)",
+        "NULL",
+        "Địa điểm hoặc liên kết"
+      ],
+      [
+        "preparation",
+        "text",
+        "NULL",
+        "Nội dung chuẩn bị"
+      ],
+      [
+        "notes",
+        "text",
+        "NULL",
+        "Ghi chú sau buổi"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "Scheduled, Completed hoặc Cancelled"
+      ],
+      [
+        "version",
+        "integer",
+        "NN, >0",
+        "Số phiên bản để kiểm tra khi ghi"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "Truy chủ qua applications. Chỉ mục (application_id, starts_at). Kiểm tra trùng trên mọi lịch Scheduled của chủ theo khoảng gồm đầu, loại cuối. Hủy lịch vẫn giữ lịch sử.",
+    "model": "Interview"
+  },
+  {
+    "name": "resumes",
+    "purpose": "Định danh CV và nhóm các phiên bản của CV đó.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "name",
+        "varchar(255)",
+        "NN",
+        "Tên CV trong kho"
+      ],
+      [
+        "is_master",
+        "boolean",
+        "NN",
+        "Đánh dấu CV chính"
+      ],
+      [
+        "archived_at",
+        "timestamptz",
+        "NULL",
+        "Mốc lưu trữ CV"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "UNIQUE(user_id, id). Chỉ một CV chính chưa lưu trữ cho mỗi tài khoản. Đổi bản chính trong một giao dịch.",
+    "model": "Resume"
+  },
+  {
+    "name": "resume_versions",
+    "purpose": "Chụp lại nội dung của CV tại từng lần lưu.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "resume_id",
+        "uuid",
+        "NN, FK kép→resumes",
+        "CV gốc cùng chủ"
+      ],
+      [
+        "number",
+        "integer",
+        "NN, >0",
+        "Số phiên bản"
+      ],
+      [
+        "snapshot",
+        "jsonb",
+        "NN",
+        "Nội dung bất biến"
+      ],
+      [
+        "origin",
+        "varchar(255)",
+        "NN, CHECK",
+        "manual, duplicate, import hoặc ai"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ]
+    ],
+    "rules": "UNIQUE(resume_id, number) và UNIQUE(user_id, id). Khóa CV khi cấp số. Dữ liệu snapshot có schema_version, liên hệ, tiêu đề, tóm tắt, kinh nghiệm, học vấn và kỹ năng. Không ghi đè bản cũ.",
+    "model": "ResumeVersion"
+  },
+  {
+    "name": "application_resume_links",
+    "purpose": "Phân biệt CV được chọn và phiên bản đã gửi cho từng hồ sơ.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "application_id",
+        "uuid",
+        "NN, FK kép→applications",
+        "Hồ sơ cùng chủ"
+      ],
+      [
+        "resume_version_id",
+        "uuid",
+        "NN, FK kép→resume versions",
+        "Phiên bản được chọn"
+      ],
+      [
+        "linked_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm gắn CV"
+      ],
+      [
+        "submitted_at",
+        "timestamptz",
+        "NULL",
+        "Lúc xác nhận đã gửi"
+      ],
+      [
+        "is_current",
+        "boolean",
+        "NN",
+        "Lựa chọn hiện hành"
+      ]
+    ],
+    "rules": "UNIQUE(application_id) khi is_current. Tra lịch sử theo (application_id, submitted_at). Gửi bổ sung tạo liên kết mới. Không xóa dây chuyền khi lưu trữ CV.",
+    "model": "ApplicationResumeLink"
+  },
+  {
+    "name": "resume_optimizations",
+    "purpose": "Lưu kết quả đối chiếu một phiên bản CV với JD và lựa chọn của người dùng.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "application_id",
+        "uuid",
+        "NULL, FK kép→applications",
+        "Hồ sơ cung cấp JD"
+      ],
+      [
+        "source_version_id",
+        "uuid",
+        "NN, FK kép→resume versions",
+        "Phiên bản đầu vào"
+      ],
+      [
+        "output_version_id",
+        "uuid",
+        "NULL, FK kép, UNIQUE",
+        "Bản mới trong resume_versions"
+      ],
+      [
+        "job_text",
+        "text",
+        "NN",
+        "Văn bản JD đã xác nhận"
+      ],
+      [
+        "result",
+        "jsonb",
+        "NULL",
+        "Bằng chứng và điểm thiếu"
+      ],
+      [
+        "proposals",
+        "jsonb",
+        "NULL",
+        "Đề xuất chỉnh sửa"
+      ],
+      [
+        "accepted",
+        "jsonb",
+        "NULL",
+        "Thay đổi được chấp nhận"
+      ],
+      [
+        "model",
+        "varchar(255)",
+        "NN",
+        "Định danh và phiên bản mô hình"
+      ],
+      [
+        "prompt_version",
+        "varchar(255)",
+        "NN",
+        "Phiên bản chỉ dẫn AI"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "pending, processing, completed, failed hoặc applied"
+      ],
+      [
+        "request_key",
+        "uuid",
+        "NN",
+        "Khóa chống gửi lặp"
+      ],
+      [
+        "consented_at",
+        "timestamptz",
+        "NULL",
+        "Lúc đồng ý gửi dữ liệu"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "Đề xuất UNIQUE(user_id, request_key). Chỉ applied mới có đầu ra và bắt buộc có. Kiểm tra đầu ra cùng CV nhưng khác nguồn. Dán JD độc lập cho phép thiếu hồ sơ. Không thay liên kết CV đã gửi.",
+    "model": "ResumeOptimization"
+  },
+  {
+    "name": "analytics_goals",
+    "purpose": "Đặt chỉ tiêu cá nhân theo tuần và tháng.",
+    "fields": [
+      [
+        "user_id",
+        "uuid",
+        "NN, PK, FK→users",
+        "Chủ mục tiêu"
+      ],
+      [
+        "weekly_applications",
+        "integer",
+        "NULL, >0",
+        "Lượt nộp trong tuần"
+      ],
+      [
+        "monthly_interviews",
+        "integer",
+        "NULL, >0",
+        "Hồ sơ vào phỏng vấn trong tháng"
+      ],
+      [
+        "target_offers",
+        "integer",
+        "NULL, >0",
+        "Hồ sơ nhận đề nghị trong tháng"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "Đề xuất dùng user_id làm khóa duy nhất. NULL tắt riêng từng chỉ tiêu. Kỳ tính theo múi giờ tài khoản. Không lưu tỷ lệ dẫn xuất.",
+    "model": "AnalyticsGoal"
+  },
+  {
+    "name": "chat_messages",
+    "purpose": "Lưu lượt trao đổi khi người dùng cho phép.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "session_id",
+        "uuid",
+        "NN",
+        "Mã hội thoại riêng"
+      ],
+      [
+        "sender",
+        "varchar(255)",
+        "NN, CHECK",
+        "user hoặc assistant"
+      ],
+      [
+        "message",
+        "text",
+        "NN",
+        "Nội dung tin"
+      ],
+      [
+        "references_json",
+        "jsonb",
+        "NN",
+        "Tham chiếu tài nguyên được phép"
+      ],
+      [
+        "request_key",
+        "uuid",
+        "NN",
+        "Khóa chống gửi lặp"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ]
+    ],
+    "rules": "Đề xuất UNIQUE(user_id, session_id, request_key, sender). Tra theo (user_id, session_id, created_at, id). Kiểm tra lại quyền khi mở tài nguyên. Xóa chat không thay đổi sổ lượt.",
+    "model": "ChatMessage"
+  },
+  {
+    "name": "ai_usage_events",
+    "purpose": "Ghi từng yêu cầu giữ chỗ, tính hoặc trả lượt AI.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "feature",
+        "varchar(255)",
+        "NN",
+        "Đối chiếu hoặc hỏi dữ liệu"
+      ],
+      [
+        "request_key",
+        "uuid",
+        "NN",
+        "Khóa chống gửi lặp"
+      ],
+      [
+        "model",
+        "varchar(255)",
+        "NN",
+        "Định danh và phiên bản mô hình"
+      ],
+      [
+        "prompt_version",
+        "varchar(255)",
+        "NN",
+        "Phiên bản chỉ dẫn AI"
+      ],
+      [
+        "period_start",
+        "timestamptz",
+        "NN",
+        "Đầu kỳ hạn mức"
+      ],
+      [
+        "units",
+        "integer",
+        "NN, ≥0",
+        "Số lượt"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "reserved, settled hoặc released"
+      ],
+      [
+        "reserved_until",
+        "timestamptz",
+        "NULL",
+        "Hạn giữ chỗ"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "Đề xuất UNIQUE(user_id, feature, request_key). Khóa tài khoản khi kiểm hạn mức bằng (user_id, feature, period_start, status). Không tính lại lượt đã trả hoặc lưu văn bản CV tại đây.",
+    "model": "AiUsageEvent"
+  },
+  {
+    "name": "payment_orders",
+    "purpose": "Ghi nhận đơn mua Pro với giá và thời hạn chốt tại máy chủ.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "plan",
+        "varchar(255)",
+        "NN",
+        "Gói đã chọn"
+      ],
+      [
+        "pricing_version",
+        "varchar(255)",
+        "NN",
+        "Phiên bản bảng giá"
+      ],
+      [
+        "amount",
+        "bigint",
+        "NN, >0",
+        "Tổng tiền nguyên theo VND"
+      ],
+      [
+        "currency",
+        "varchar(3)",
+        "NN, =VND",
+        "Tiền tệ thanh toán"
+      ],
+      [
+        "duration_days",
+        "integer",
+        "NN, >0",
+        "Số ngày cộng thêm"
+      ],
+      [
+        "provider",
+        "varchar(255)",
+        "NN",
+        "Tên nhà cung cấp"
+      ],
+      [
+        "provider_order_id",
+        "varchar(255)",
+        "NULL",
+        "Mã đơn ngoài hệ thống"
+      ],
+      [
+        "transfer_code",
+        "varchar(255)",
+        "NN, UNIQUE",
+        "Nội dung chuyển khoản"
+      ],
+      [
+        "request_key",
+        "uuid",
+        "NN",
+        "Khóa chống gửi lặp"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "pending, cancelled, expired, review hoặc completed"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ],
+      [
+        "expires_at",
+        "timestamptz",
+        "NN, CHECK",
+        "Hạn thanh toán"
+      ],
+      [
+        "completed_at",
+        "timestamptz",
+        "NULL, CHECK",
+        "Thời điểm cấp quyền"
+      ]
+    ],
+    "rules": "Duy nhất theo (user_id, request_key), (provider, provider_order_id) và (user_id, id). Hạn sau ngày tạo. Chỉ đơn completed có và bắt buộc có completed_at. Tra theo (user_id, created_at, id).",
+    "model": "PaymentOrder"
+  },
+  {
+    "name": "payment_webhook_events",
+    "purpose": "Ghi nhận thông báo đã xác thực, kể cả khi chưa khớp đơn.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "provider",
+        "varchar(255)",
+        "NN",
+        "Tên nhà cung cấp"
+      ],
+      [
+        "event_key",
+        "varchar(255)",
+        "NN",
+        "Mã sự kiện của nhà cung cấp"
+      ],
+      [
+        "transaction_ref",
+        "varchar(255)",
+        "NULL",
+        "Mã giao dịch tiền"
+      ],
+      [
+        "order_ref",
+        "varchar(255)",
+        "NN",
+        "Tham chiếu nhận được"
+      ],
+      [
+        "order_id",
+        "uuid",
+        "NULL, FK→payment orders",
+        "Đơn khớp trong hệ thống"
+      ],
+      [
+        "amount",
+        "bigint",
+        "NN",
+        "Số tiền nhận được"
+      ],
+      [
+        "currency",
+        "varchar(3)",
+        "NN",
+        "Tiền tệ nhận được"
+      ],
+      [
+        "received_at",
+        "timestamptz",
+        "NN",
+        "Mốc nhận thông báo"
+      ],
+      [
+        "processed_at",
+        "timestamptz",
+        "NULL",
+        "Mốc xử lý"
+      ],
+      [
+        "result",
+        "varchar(255)",
+        "NN",
+        "Kết quả xử lý"
+      ],
+      [
+        "reviewed_by",
+        "uuid",
+        "NULL, FK→users",
+        "Người đối soát"
+      ],
+      [
+        "reviewed_at",
+        "timestamptz",
+        "NULL",
+        "Mốc đối soát"
+      ],
+      [
+        "resolution",
+        "text",
+        "NULL",
+        "Lý do và kết luận"
+      ]
+    ],
+    "rules": "UNIQUE(provider, event_key). Chỉ mục (order_id, received_at). So khớp số tiền, tiền tệ, thời hạn và mã giao dịch trước khi cấp quyền. Không lưu nguyên văn thông báo.",
+    "model": "PaymentWebhookEvent"
+  },
+  {
+    "name": "memberships",
+    "purpose": "Lưu quyền lợi hiện hành của tài khoản.",
+    "fields": [
+      [
+        "user_id",
+        "uuid",
+        "NN, PK, FK→users",
+        "Tài khoản hưởng quyền"
+      ],
+      [
+        "tier",
+        "varchar(255)",
+        "NN, CHECK",
+        "free hoặc pro"
+      ],
+      [
+        "pro_expires_at",
+        "timestamptz",
+        "NULL, CHECK",
+        "Hạn dùng Pro"
+      ],
+      [
+        "updated_at",
+        "timestamptz",
+        "NN",
+        "Cập nhật gần nhất"
+      ]
+    ],
+    "rules": "Không có dòng hoặc đã hết hạn thì áp dụng Free. Pro bắt buộc có hạn. Vai trò quản trị độc lập với gói.",
+    "model": "Membership"
+  },
+  {
+    "name": "membership_events",
+    "purpose": "Giải thích thay đổi thời hạn gói theo đơn hàng.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK kép",
+        "Chủ đơn, dẫn đến users"
+      ],
+      [
+        "order_id",
+        "uuid",
+        "NN, FK kép→payment orders",
+        "Đơn làm căn cứ"
+      ],
+      [
+        "kind",
+        "varchar(255)",
+        "NN, CHECK",
+        "grant hoặc adjustment"
+      ],
+      [
+        "provider",
+        "varchar(255)",
+        "NN",
+        "Tên nhà cung cấp"
+      ],
+      [
+        "transaction_ref",
+        "varchar(255)",
+        "NULL, CHECK",
+        "Mã giao dịch đã xác nhận"
+      ],
+      [
+        "previous_expiry",
+        "timestamptz",
+        "NULL",
+        "Hạn trước thay đổi"
+      ],
+      [
+        "new_expiry",
+        "timestamptz",
+        "NULL, CHECK",
+        "Hạn sau thay đổi"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ]
+    ],
+    "rules": "Khóa kép (user_id, order_id) tham chiếu payment_orders(user_id, id). Với grant, bắt buộc mã giao dịch và hạn mới, duy nhất riêng theo order_id và (provider, transaction_ref). Migration cho phép thiếu mã khi điều chỉnh.",
+    "model": "MembershipEvent"
+  },
+  {
+    "name": "role_audits",
+    "purpose": "Lưu dấu vết thay đổi vai trò và trạng thái tài khoản.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "actor_id",
+        "uuid",
+        "NULL, FK→users",
+        "Người thực hiện"
+      ],
+      [
+        "target_id",
+        "uuid",
+        "NULL, FK→users",
+        "Người chịu thay đổi"
+      ],
+      [
+        "action",
+        "varchar(255)",
+        "NN",
+        "Nghiệp vụ quản trị"
+      ],
+      [
+        "old_role",
+        "varchar(255)",
+        "NN",
+        "Vai trò cũ"
+      ],
+      [
+        "new_role",
+        "varchar(255)",
+        "NN",
+        "Vai trò mới"
+      ],
+      [
+        "old_status",
+        "varchar(255)",
+        "NN",
+        "Trạng thái cũ"
+      ],
+      [
+        "new_status",
+        "varchar(255)",
+        "NN",
+        "Trạng thái mới"
+      ],
+      [
+        "reason",
+        "text",
+        "NN",
+        "Lý do thay đổi"
+      ],
+      [
+        "created_at",
+        "timestamptz",
+        "NN",
+        "Thời điểm tạo"
+      ]
+    ],
+    "rules": "Tra theo (target_id, created_at). Chỉ bỏ liên kết định danh theo chính sách đã duyệt. Giá trị không đổi được ghi bằng nhau ở hai phía.",
+    "model": "RoleAudit"
+  },
+  {
+    "name": "data_requests",
+    "purpose": "Theo dõi yêu cầu xuất hoặc xóa dữ liệu cá nhân.",
+    "fields": [
+      [
+        "id",
+        "uuid",
+        "NN, PK",
+        "Mã bản ghi"
+      ],
+      [
+        "user_id",
+        "uuid",
+        "NN, FK→users",
+        "Chủ sở hữu"
+      ],
+      [
+        "kind",
+        "varchar(255)",
+        "NN, CHECK",
+        "export hoặc delete"
+      ],
+      [
+        "status",
+        "varchar(255)",
+        "NN, CHECK",
+        "pending, processing, completed, rejected hoặc cancelled"
+      ],
+      [
+        "requested_at",
+        "timestamptz",
+        "NN",
+        "Lúc yêu cầu"
+      ],
+      [
+        "resolved_at",
+        "timestamptz",
+        "NULL",
+        "Lúc kết thúc"
+      ],
+      [
+        "handled_by",
+        "uuid",
+        "NULL, FK→users",
+        "Người xử lý"
+      ],
+      [
+        "reason",
+        "text",
+        "NULL",
+        "Lý do xử lý"
+      ],
+      [
+        "export_ref",
+        "varchar(255)",
+        "NULL",
+        "Tham chiếu riêng đến tệp"
+      ],
+      [
+        "expires_at",
+        "timestamptz",
+        "NULL",
+        "Hạn tải xuống"
+      ]
+    ],
+    "rules": "Đề xuất UNIQUE(user_id, kind) khi pending hoặc processing. Chỉ chủ đã xác minh được tải tệp chưa hết hạn. Xóa tài khoản theo chính sách lưu trữ.",
+    "model": "DataRequest"
+  },
+  {
+    "name": "request_receipts",
+    "purpose": "Bảng kỹ thuật chống ghi lặp khi người dùng gửi lại thao tác.",
+    "fields": [
+      [
+        "user_id",
+        "uuid",
+        "NN, PK, FK→users",
+        "Chủ yêu cầu"
+      ],
+      [
+        "scope",
+        "varchar(255)",
+        "NN, PK",
+        "Phạm vi thao tác"
+      ],
+      [
+        "request_key",
+        "uuid",
+        "NN, PK",
+        "Mã yêu cầu"
+      ],
+      [
+        "fingerprint",
+        "varchar(64)",
+        "NN",
+        "Dấu nội dung chuẩn hóa"
+      ],
+      [
+        "result_id",
+        "uuid",
+        "NN",
+        "Mã tài nguyên đã xử lý"
+      ],
+      [
+        "result_code",
+        "integer",
+        "NN",
+        "Mã phản hồi"
+      ],
+      [
+        "expires_at",
+        "timestamptz",
+        "NN",
+        "Hạn lưu biên nhận"
+      ]
+    ],
+    "rules": "PK ghép (user_id, scope, request_key). Cùng nội dung trả lại kết quả sau khi kiểm tra quyền, khác nội dung trả 409. Ghi cùng giao dịch, kiểm tra trước version. Chỉ mục expires_at để dọn biên nhận cũ.",
+    "model": "Query Builder"
+  }
+]

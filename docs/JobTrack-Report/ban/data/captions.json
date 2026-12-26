@@ -1,0 +1,11 @@
+{
+  "ER1": "Cây quan hệ chính của 19 bảng nghiệp vụ và bảng biên nhận",
+  "ER2": "Hồ sơ, lịch phỏng vấn, chỉ tiêu và lịch sử hiệu chỉnh",
+  "ER3": "CV, phiên bản, liên kết ứng tuyển và kết quả đối chiếu",
+  "ER4": "Danh tính, nhật ký phân quyền và yêu cầu cá nhân",
+  "ER5": "Hội thoại, hạn mức AI và biên nhận thao tác",
+  "ER6": "Đơn hàng, đối soát và lịch sử cấp quyền Pro",
+  "CL1": "Lớp quản lý hồ sơ, sự kiện và lịch phỏng vấn",
+  "CL2": "Lớp lưu phiên bản CV và áp dụng gợi ý",
+  "CL3": "Lớp đơn hàng và quyền lợi thành viên"
+}

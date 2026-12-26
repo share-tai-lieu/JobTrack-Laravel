@@ -1,0 +1,346 @@
+[
+  {
+    "id": "T01.1",
+    "feature": "F01",
+    "name": "Đăng ký và xác minh",
+    "pre": "Email thử chưa tồn tại.",
+    "steps": "Đăng ký, mở thư thử và xác minh. Đăng nhập rồi đăng xuất.",
+    "expected": "Vai trò ứng viên, gói Free, email đã xác minh. Phiên vừa thoát không đọc được tổng quan."
+  },
+  {
+    "id": "T01.2",
+    "feature": "F01",
+    "name": "Đặt lại mật khẩu",
+    "pre": "A có hai phiên và một liên kết còn hạn.",
+    "steps": "Đặt lại rồi mở lại liên kết. Kiểm tra hai phiên cũ.",
+    "expected": "Mật khẩu mới dùng được. Liên kết hết hiệu lực và cả hai phiên cũ đều phải đăng nhập lại."
+  },
+  {
+    "id": "T01.3",
+    "feature": "F01",
+    "name": "Xuất dữ liệu có hạn",
+    "pre": "A đã xác minh. B có hồ sơ riêng.",
+    "steps": "A xác nhận danh tính, yêu cầu xuất hai lần. Mở tệp trước và sau hạn.",
+    "expected": "Một yêu cầu mở. Tệp chỉ chứa dữ liệu được phép của A, hết hạn thì không tải được."
+  },
+  {
+    "id": "T01.4",
+    "feature": "F01",
+    "name": "Xóa tài khoản",
+    "pre": "A có hồ sơ và lịch đang chờ.",
+    "steps": "Đọc hệ quả, xác nhận danh tính và yêu cầu xóa. Thử sửa lịch.",
+    "expected": "Tài khoản chuyển sang chờ xóa, phiên bị thu hồi. Không cho sửa. Chưa kết luận dữ liệu đã xóa hết."
+  },
+  {
+    "id": "T01.5",
+    "feature": "F01",
+    "name": "Email đã tồn tại",
+    "pre": "A đã đăng ký bằng email chữ thường.",
+    "steps": "Đăng ký lại bằng email đó viết hoa, thêm khoảng trắng hai đầu.",
+    "expected": "Không sinh tài khoản thứ hai. Form không điền lại mật khẩu."
+  },
+  {
+    "id": "T02.1",
+    "feature": "F03",
+    "name": "Gửi lại yêu cầu tạo",
+    "pre": "A chưa lưu tin Mây.",
+    "steps": "Lưu Mây, vị trí Frontend. Gửi lại cùng khóa và nội dung rồi đổi nội dung, giữ khóa.",
+    "expected": "Hai lần đầu trả cùng hồ sơ. Lần cuối trả 409. Lịch sử chỉ có một lần tạo."
+  },
+  {
+    "id": "T02.2",
+    "feature": "F03",
+    "name": "Cập nhật đồng thời",
+    "pre": "Hai cửa sổ mở cùng phiên bản hồ sơ.",
+    "steps": "Lưu ghi chú ở cửa sổ thứ nhất rồi sửa vị trí ở cửa sổ thứ hai.",
+    "expected": "Lần hai báo xung đột, giữ nội dung vừa nhập cho so sánh. Không mất ghi chú đã lưu."
+  },
+  {
+    "id": "T02.3",
+    "feature": "F03",
+    "name": "Kiểm tra trường nhập",
+    "pre": "A mở biểu mẫu tạo.",
+    "steps": "Để trống công ty, nhập vị trí chỉ có dấu cách và URL sai. Sửa từng trường rồi lưu.",
+    "expected": "Lỗi cạnh trường tương ứng. Không ghi khi sai. Dữ liệu đúng tạo một hồ sơ Đã lưu."
+  },
+  {
+    "id": "T02.4",
+    "feature": "F03",
+    "name": "Khôi phục bị trùng",
+    "pre": "A xóa mềm hồ sơ có mã T1 từ TopCV.",
+    "steps": "Tạo hồ sơ hoạt động cùng nguồn và mã, rồi khôi phục bản cũ.",
+    "expected": "Bản cũ vẫn trong thùng rác. Có đường dẫn tới bản đang hoạt động của A."
+  },
+  {
+    "id": "T02.5",
+    "feature": "F03",
+    "name": "Nhập CSV có lỗi",
+    "pre": "Tệp UTF-8 có một dòng hợp lệ, một thiếu vị trí, một trùng mã đang dùng.",
+    "steps": "Xem trước, kiểm tra danh sách, xác nhận rồi gửi lại cùng đợt.",
+    "expected": "Xem trước chưa ghi. Chỉ thêm một hồ sơ. Nêu đúng hai dòng bị loại và lý do."
+  },
+  {
+    "id": "T03.1",
+    "feature": "F04",
+    "name": "Dời vòng và xuất lịch",
+    "pre": "A3 có lịch 09:00 ngày 16/06 giờ Việt Nam.",
+    "steps": "Xuất ICS, dời đến 10:00 và xuất lại. Kiểm tra tổng quan và lịch.",
+    "expected": "ICS mới ghi 03:00 UTC, giữ UID và tăng SEQUENCE. Cả hai màn hình chỉ có lịch 10:00."
+  },
+  {
+    "id": "T03.2",
+    "feature": "F04",
+    "name": "Khoảng thời gian giao nhau",
+    "pre": "Có lịch 09:00–10:00 cùng ngày.",
+    "steps": "Thử thêm lịch 09:30, từ chối lưu. Đặt lại lúc 10:00 rồi hủy.",
+    "expected": "Lần đầu cảnh báo và không ghi. Lần sau không trùng. Lịch đã hủy còn lịch sử, ngừng nhắc."
+  },
+  {
+    "id": "T03.3",
+    "feature": "F04",
+    "name": "Đổi ngày địa phương",
+    "pre": "Lịch lúc 00:30 ngày 16/06 tại Việt Nam.",
+    "steps": "Chuyển múi giờ hiển thị sang UTC và xem lịch.",
+    "expected": "Cuộc hẹn hiển thị 17:30 ngày 15/06 UTC. Thời điểm tuyệt đối không đổi."
+  },
+  {
+    "id": "T04.1",
+    "feature": "F05",
+    "name": "Bảo toàn bản đã gửi",
+    "pre": "A có hồ sơ đã nộp và CV V1.",
+    "steps": "Ghi nhận gửi V1. Tạo và chọn V2. Mở lần gửi cũ, in PDF.",
+    "expected": "Đang chọn V2, lần gửi vẫn là V1. PDF đúng V1, tên tiếng Việt có dấu đọc được."
+  },
+  {
+    "id": "T04.2",
+    "feature": "F05",
+    "name": "Chưa nộp hồ sơ",
+    "pre": "A có hồ sơ Đã lưu chưa có ngày nộp.",
+    "steps": "Gắn CV V1 rồi thử xác nhận đã gửi khi chưa nhập ngày nộp.",
+    "expected": "V1 chỉ ở trạng thái đang chọn. Không sinh mốc gửi cho hồ sơ chưa nộp."
+  },
+  {
+    "id": "T05.1",
+    "feature": "F06",
+    "name": "Kiểm chứng gợi ý",
+    "pre": "CV V1 có React. JD đòi React và SQL. Dịch vụ giả lập sẵn sàng.",
+    "steps": "Đối chiếu, xem bằng chứng rồi bỏ toàn bộ đề xuất.",
+    "expected": "Có trích đoạn React. SQL được đánh dấu chưa tìm thấy. Giữ V1, không thêm kỹ năng."
+  },
+  {
+    "id": "T05.2",
+    "feature": "F06",
+    "name": "Áp dụng hai lần",
+    "pre": "A đã duyệt một thay đổi hợp lệ trên V1.",
+    "steps": "Gửi hai lần cùng yêu cầu áp dụng.",
+    "expected": "Chỉ có một V2, cùng mã kết quả. Không thay đổi V1 hoặc bản đã gửi."
+  },
+  {
+    "id": "T05.3",
+    "feature": "F06",
+    "name": "Hết hạn mức",
+    "pre": "Số lượt còn lại bằng 0.",
+    "steps": "Yêu cầu đối chiếu rồi mở lại và xuất V1.",
+    "expected": "Không gọi dịch vụ, không trừ thêm lượt. Vẫn xem và xuất được V1."
+  },
+  {
+    "id": "T06.1",
+    "feature": "F07",
+    "name": "Đếm theo hồ sơ",
+    "pre": "Dữ liệu A1–A6 và B1 theo bộ mẫu.",
+    "steps": "Đăng nhập A, chọn 01–15/06/2026, sau đó lọc TopCV.",
+    "expected": "Có 4 hồ sơ nộp. Phản hồi 75%, phỏng vấn 50%, nhận đề nghị 25%. TopCV còn 2 hồ sơ."
+  },
+  {
+    "id": "T06.2",
+    "feature": "F07",
+    "name": "Kỳ không có hồ sơ",
+    "pre": "A không có ngày nộp trong tháng đã chọn.",
+    "steps": "Chọn tháng trống rồi mở từng chỉ số.",
+    "expected": "Hiện “Chưa có dữ liệu”. Không có phép chia cho 0 hoặc hồ sơ của B."
+  },
+  {
+    "id": "T06.3",
+    "feature": "F02",
+    "name": "Mốc đủ bảy ngày",
+    "pre": "Hồ sơ đã nộp 08/06, chưa phản hồi, không có việc khác.",
+    "steps": "Xem danh sách ngày 14 và 15/06. Thêm bước đến hạn ngày 15.",
+    "expected": "Ngày 14 chưa nhắc. Ngày 15 chỉ một dòng có cả hai lý do."
+  },
+  {
+    "id": "T06.4",
+    "feature": "F07",
+    "name": "Sửa mốc phản hồi",
+    "pre": "A có ba phản hồi trên bốn hồ sơ đã nộp. A4 có một phản hồi ghi nhầm.",
+    "steps": "Hiệu chỉnh hủy mốc phản hồi của A4 kèm lý do rồi tải lại.",
+    "expected": "Tỷ lệ còn 2/4. Mốc gốc còn trong lịch sử và không được tính lần nữa."
+  },
+  {
+    "id": "T07.1",
+    "feature": "F08",
+    "name": "Hỏi lịch có căn cứ",
+    "pre": "Đồng hồ mẫu 15/06, A3 có lịch sáng 16/06.",
+    "steps": "A hỏi lịch ngày mai, mở tham chiếu trả về.",
+    "expected": "Nêu ngày 16/06 và 09:00 giờ Việt Nam. Mở đúng lịch A3, không đổi dữ liệu."
+  },
+  {
+    "id": "T07.2",
+    "feature": "F08",
+    "name": "Dịch vụ tắt",
+    "pre": "AI bị tắt, người dùng có lịch.",
+    "steps": "Mở trợ lý và chọn hỏi lịch.",
+    "expected": "Có bộ lọc lịch thay thế, không tự tạo câu trả lời hay tính lượt."
+  },
+  {
+    "id": "T08.1",
+    "feature": "F09",
+    "name": "Lưu và tìm lại trên điện thoại",
+    "pre": "Năm người mới dùng thiết bị 360 px, mỗi người một tài khoản thử riêng.",
+    "steps": "Bắt đầu ở trang chủ, đăng ký rồi lưu và tìm lại một hồ sơ. Đo từ lần đăng nhập đầu.",
+    "expected": "Ít nhất 4/5 người tự làm xong trong ba phút, không cần mua gói. Ghi lại thời gian từng người."
+  },
+  {
+    "id": "T08.2",
+    "feature": "F09",
+    "name": "Bỏ qua hướng dẫn",
+    "pre": "Người mới đăng nhập lần đầu.",
+    "steps": "Đóng hướng dẫn, mở danh sách trống, chọn thêm hồ sơ.",
+    "expected": "Có đường quay lại thao tác tạo. Không sinh hồ sơ mẫu ngoài ý muốn."
+  },
+  {
+    "id": "T09.1",
+    "feature": "F10",
+    "name": "Mua và nhận quyền",
+    "pre": "A đã xác minh, bảng giá thử có thời hạn 30 ngày.",
+    "steps": "Tạo đơn, đổi bảng giá thử rồi gửi thông báo khớp giá cũ còn hạn.",
+    "expected": "Đơn giữ giá ban đầu. A nhận đúng 30 ngày Pro và một lần cấp."
+  },
+  {
+    "id": "T09.2",
+    "feature": "F10",
+    "name": "Thông báo đồng thời",
+    "pre": "Một đơn chưa trả và một giao dịch hợp lệ.",
+    "steps": "Gửi song song hai bản cùng mã sự kiện, rồi gửi mã sự kiện khác cùng giao dịch.",
+    "expected": "Mỗi mã sự kiện chỉ lưu một lần. Chỉ có một lần cấp và hạn Pro không tăng lần hai."
+  },
+  {
+    "id": "T09.3",
+    "feature": "F10",
+    "name": "Sai tiền hoặc tới trễ",
+    "pre": "Hai đơn chưa cấp quyền. Một đơn còn hạn, một đã hủy.",
+    "steps": "Gửi thông báo hợp lệ thiếu tiền cho đơn đầu và đủ tiền cho đơn sau.",
+    "expected": "Cả hai cần đối soát. Không cấp Pro hoặc yêu cầu khách trả lại ngay."
+  },
+  {
+    "id": "T09.4",
+    "feature": "F10",
+    "name": "Hai đơn hợp lệ",
+    "pre": "Pro của A còn hạn đến 01/07/2026 00:00 UTC.",
+    "steps": "Xác nhận đồng thời hai đơn riêng cho A, mỗi đơn 30 ngày, trước khi hết hạn.",
+    "expected": "Ghi hai lần cấp riêng. Hạn mới là 30/08/2026 00:00 UTC."
+  },
+  {
+    "id": "T09.5",
+    "feature": "F10",
+    "name": "Lỗi giữa giao dịch",
+    "pre": "Đơn đang chờ và cổng mô phỏng.",
+    "steps": "Mô phỏng lỗi trước khi hoàn tất ghi quyền, sau đó thử lại khi hệ thống phục hồi.",
+    "expected": "Lần lỗi không cấp dở dang. Lần thử lại hoàn tất đúng một lần."
+  },
+  {
+    "id": "T10.1",
+    "feature": "F10",
+    "name": "Hết hạn Pro",
+    "pre": "A có CV, hạn Pro 10:00. Tác vụ nền chưa chạy.",
+    "steps": "Xem quyền lúc 09:59 rồi 10:00 cùng múi giờ.",
+    "expected": "Trước hạn còn Pro, đúng hạn chuyển Free. Hồ sơ và CV vẫn mở được."
+  },
+  {
+    "id": "T10.2",
+    "feature": "F11",
+    "name": "Hỗ trợ đơn đã trả",
+    "pre": "Khách báo đã trả nhưng đơn đang đối soát.",
+    "steps": "Quản trị tra mã, xác minh qua nhà cung cấp giả lập và ghi kết luận.",
+    "expected": "Có người xử lý, thời điểm và lý do. Nếu xác nhận đủ điều kiện chỉ cấp một lần. Không đòi trả thêm."
+  },
+  {
+    "id": "T11.1",
+    "feature": "F03",
+    "name": "Cách ly hai chủ",
+    "pre": "A và B có hồ sơ, lịch, CV riêng.",
+    "steps": "Dùng bộ thử hai tài khoản. B mở hồ sơ của A và thử gắn V1 của A vào hồ sơ B.",
+    "expected": "Tài nguyên sai chủ trả 404, không tạo liên kết. Dữ liệu hai bên giữ nguyên."
+  },
+  {
+    "id": "T11.2",
+    "feature": "F11",
+    "name": "Bảo vệ quản trị cuối",
+    "pre": "Chỉ một quản trị hoạt động.",
+    "steps": "Thử hạ vai trò người này. Sau đó cấp vai trò cho tài khoản khác kèm lý do.",
+    "expected": "Lần đầu bị chặn. Lần sau có nhật ký gồm người thực hiện, đối tượng, thay đổi và lý do."
+  },
+  {
+    "id": "T11.3",
+    "feature": "F01",
+    "name": "Kiểm tra biểu mẫu",
+    "pre": "Trình duyệt thử có middleware web hoạt động.",
+    "steps": "Gửi biểu mẫu thử thiếu mã CSRF rồi gửi lại với mã hợp lệ và dữ liệu đúng.",
+    "expected": "Lần đầu bị từ chối, dữ liệu giữ nguyên. Lần sau thay đổi đúng một lần."
+  },
+  {
+    "id": "T12.1",
+    "feature": "F03",
+    "name": "Phân trang và giữ lọc",
+    "pre": "A có 21 hồ sơ khớp cùng bộ lọc.",
+    "steps": "Sắp theo cập nhật, tới trang 2, mở dòng cuối rồi quay lại.",
+    "expected": "Trang 1 có 20, trang 2 có 1, không lặp mã. Giữ bộ lọc và thứ tự."
+  },
+  {
+    "id": "T12.2",
+    "feature": "F04",
+    "name": "Bàn phím và màn hình",
+    "pre": "Có tên công ty dài và lịch nhiều vòng.",
+    "steps": "Ở 360, 768 và 1440 px, dùng Tab mở và đóng hộp lịch, kiểm tra ô tìm kiếm.",
+    "expected": "Không tràn trang hoặc che nút. Trả tiêu điểm đúng chỗ. Một viền tìm kiếm và một đường chia mỗi hàng lịch."
+  },
+  {
+    "id": "T13.1",
+    "feature": "F06",
+    "name": "AI gián đoạn",
+    "pre": "A còn một lượt, dịch vụ mô phỏng hết thời gian chờ.",
+    "steps": "Gửi yêu cầu đã đồng ý, chờ lỗi. Thử lại sau phục hồi.",
+    "expected": "Lần lỗi giải phóng lượt và có mã tra cứu. Lần thành công chỉ tính một lượt."
+  },
+  {
+    "id": "T13.2",
+    "feature": "F03",
+    "name": "Mất mạng sau lưu",
+    "pre": "A gửi hồ sơ mới, máy chủ đã lưu nhưng giao diện chưa nhận kết quả.",
+    "steps": "Kết nối lại rồi thử lại đúng yêu cầu.",
+    "expected": "Trả về cùng một hồ sơ, không tạo thêm dòng hoặc mốc tạo."
+  },
+  {
+    "id": "T13.3",
+    "feature": "F01",
+    "name": "Thư gửi chậm",
+    "pre": "Dịch vụ thư thử tạm dừng.",
+    "steps": "Yêu cầu đặt lại mật khẩu. Phục hồi dịch vụ, yêu cầu lại và kiểm tra liên kết mới.",
+    "expected": "Phản hồi chung, không tiết lộ tài khoản. Liên kết mới dùng được, link cũ không còn hiệu lực sau khi đặt lại."
+  },
+  {
+    "id": "T14.1",
+    "feature": "F01",
+    "name": "Cài sạch và nạp lại",
+    "pre": "Môi trường thử tách biệt, PostgreSQL trống, đã cài phụ thuộc.",
+    "steps": "Dựng giao diện, migrate, chạy DemoSeeder hai lần. Đăng nhập A và mở trực tiếp trang chi tiết A3.",
+    "expected": "Không trùng dữ liệu. Đường dẫn sâu mở đúng A3. Kết quả đối chiếu A là 4 hồ sơ đã nộp."
+  },
+  {
+    "id": "T14.2",
+    "feature": "F03",
+    "name": "Phục hồi bản sao thử",
+    "pre": "Có bản sao dữ liệu giả và môi trường phục hồi trống riêng.",
+    "steps": "Phục hồi vào nơi thử. Đối chiếu A1–A6, B1, lịch và liên kết CV với bản nguồn.",
+    "expected": "Khớp số dòng và quan hệ. A không đọc được B1. Không thay đổi môi trường gốc."
+  }
+]

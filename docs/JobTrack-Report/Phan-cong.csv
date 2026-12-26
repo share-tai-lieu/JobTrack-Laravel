@@ -1,0 +1,162 @@
+﻿Mã,Phụ trách,Công việc,Đầu ra,Tiêu chí,Tình trạng
+NV01,Nghiệp vụ,Đặc tả Đăng ký tài khoản,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV02,Nghiệp vụ,Đặc tả Đăng nhập,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV03,Nghiệp vụ,Đặc tả Đăng xuất,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV04,Nghiệp vụ,Đặc tả Đặt lại mật khẩu,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV05,Nghiệp vụ,Đặc tả Cập nhật tài khoản,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV06,Nghiệp vụ,Đặc tả Thêm hồ sơ ứng tuyển,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV07,Nghiệp vụ,Đặc tả Chỉnh sửa hồ sơ,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV08,Nghiệp vụ,Đặc tả Tìm kiếm và lọc hồ sơ,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV09,Nghiệp vụ,Đặc tả Chuyển trạng thái ứng tuyển,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV10,Nghiệp vụ,Đặc tả Xóa mềm và khôi phục hồ sơ,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV11,Nghiệp vụ,Đặc tả Nhập hồ sơ từ CSV,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV12,Nghiệp vụ,Đặc tả Đặt lịch phỏng vấn,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV13,Nghiệp vụ,Đặc tả Dời hoặc hủy lịch phỏng vấn,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV14,Nghiệp vụ,Đặc tả Quản lý phiên bản CV,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV15,Nghiệp vụ,Đặc tả Chọn và ghi nhận CV đã gửi,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV16,Nghiệp vụ,Đặc tả Đối chiếu CV với mô tả công việc,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV17,Nghiệp vụ,Đặc tả Áp dụng gợi ý chỉnh CV,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV18,Nghiệp vụ,Đặc tả Hỏi AI về dữ liệu cá nhân,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV19,Nghiệp vụ,Đặc tả Xem Tổng quan và việc đến hạn,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV20,Nghiệp vụ,Đặc tả Phân tích kết quả ứng tuyển,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV21,Nghiệp vụ,Đặc tả Tạo đơn nâng cấp Pro,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV22,Nghiệp vụ,Đặc tả Xử lý thông báo thanh toán,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV23,Nghiệp vụ,Đặc tả Quản lý trạng thái tài khoản,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV24,Nghiệp vụ,Đặc tả Cấp hoặc thu hồi quyền quản trị,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+NV25,Nghiệp vụ,Đặc tả Yêu cầu xuất hoặc xóa dữ liệu,Phụ lục A,"Có điều kiện, ba luồng và kết quả",Đã soạn
+FLOW,Điều phối,Hành trình ứng tuyển và các tình huống rẽ nhánh,FLOW.drawio,XML và hình trong báo cáo,Đã xuất
+ARC,Điều phối,Các tầng xử lý yêu cầu của website Laravel,ARC.drawio,XML và hình trong báo cáo,Đã xuất
+BFD,Điều phối,Phân rã chức năng của JobTrack,BFD.drawio,XML và hình trong báo cáo,Đã xuất
+UC1,Nghiệp vụ,Ca sử dụng của khách và ứng viên,UC1.drawio,XML và hình trong báo cáo,Đã xuất
+UC2,Nghiệp vụ,Ca sử dụng của quản trị viên và dịch vụ ngoài,UC2.drawio,XML và hình trong báo cáo,Đã xuất
+CTX,Điều phối,Sơ đồ ngữ cảnh và dữ liệu trao đổi với bên ngoài,CTX.drawio,XML và hình trong báo cáo,Đã xuất
+DF1,Điều phối,DFD mức 1 theo nhóm xử lý,DF1.drawio,XML và hình trong báo cáo,Đã xuất
+DF2,Điều phối,Phân rã xử lý 2.0 theo dõi ứng tuyển,DF2.drawio,XML và hình trong báo cáo,Đã xuất
+ST1,Điều phối,Vòng đời hồ sơ với đường đi lần lượt qua các vòng,ST1.drawio,XML và hình trong báo cáo,Đã xuất
+UI2,Điều phối,Bố cục đối chiếu phiên bản CV với JD,UI2.drawio,XML và hình trong báo cáo,Đã xuất
+ST2,Điều phối,Chuyển trạng thái đơn mua Pro,ST2.drawio,XML và hình trong báo cáo,Đã xuất
+CL1,Dữ liệu,"Lớp quản lý hồ sơ, sự kiện và lịch phỏng vấn",CL1.drawio,XML và hình trong báo cáo,Đã xuất
+CL2,Dữ liệu,Lớp lưu phiên bản CV và áp dụng gợi ý,CL2.drawio,XML và hình trong báo cáo,Đã xuất
+CL3,Dữ liệu,Lớp đơn hàng và quyền lợi thành viên,CL3.drawio,XML và hình trong báo cáo,Đã xuất
+MAP,Điều phối,Điều hướng theo vai trò và khu vực,MAP.drawio,XML và hình trong báo cáo,Đã xuất
+UI1,Điều phối,Bố cục màn hình tổng quan,UI1.drawio,XML và hình trong báo cáo,Đã xuất
+UI3,Điều phối,Bố cục danh sách và tìm hồ sơ,UI3.drawio,XML và hình trong báo cáo,Đã xuất
+ER1,Dữ liệu,Cây quan hệ chính của 19 bảng nghiệp vụ và bảng biên nhận,ER1.drawio,XML và hình trong báo cáo,Đã xuất
+ER2,Dữ liệu,"Hồ sơ, lịch phỏng vấn, chỉ tiêu và lịch sử hiệu chỉnh",ER2.drawio,XML và hình trong báo cáo,Đã xuất
+ER3,Dữ liệu,"CV, phiên bản, liên kết ứng tuyển và kết quả đối chiếu",ER3.drawio,XML và hình trong báo cáo,Đã xuất
+ER4,Dữ liệu,"Danh tính, nhật ký phân quyền và yêu cầu cá nhân",ER4.drawio,XML và hình trong báo cáo,Đã xuất
+ER5,Dữ liệu,"Hội thoại, hạn mức AI và biên nhận thao tác",ER5.drawio,XML và hình trong báo cáo,Đã xuất
+ER6,Dữ liệu,"Đơn hàng, đối soát và lịch sử cấp quyền Pro",ER6.drawio,XML và hình trong báo cáo,Đã xuất
+A01,Nghiệp vụ,Hoạt động khi đăng ký tài khoản,A01.drawio,XML và hình trong báo cáo,Đã xuất
+S01,Tuần tự và QA,Tuần tự khi đăng ký tài khoản,S01.drawio,XML và hình trong báo cáo,Đã xuất
+A02,Nghiệp vụ,Hoạt động khi đăng nhập,A02.drawio,XML và hình trong báo cáo,Đã xuất
+S02,Tuần tự và QA,Tuần tự khi đăng nhập,S02.drawio,XML và hình trong báo cáo,Đã xuất
+A03,Nghiệp vụ,Hoạt động khi đăng xuất,A03.drawio,XML và hình trong báo cáo,Đã xuất
+S03,Tuần tự và QA,Tuần tự khi đăng xuất,S03.drawio,XML và hình trong báo cáo,Đã xuất
+A04,Nghiệp vụ,Hoạt động khi đặt lại mật khẩu,A04.drawio,XML và hình trong báo cáo,Đã xuất
+S04,Tuần tự và QA,Tuần tự khi đặt lại mật khẩu,S04.drawio,XML và hình trong báo cáo,Đã xuất
+A05,Nghiệp vụ,Hoạt động khi cập nhật tài khoản,A05.drawio,XML và hình trong báo cáo,Đã xuất
+S05,Tuần tự và QA,Tuần tự khi cập nhật tài khoản,S05.drawio,XML và hình trong báo cáo,Đã xuất
+A06,Nghiệp vụ,Hoạt động khi thêm hồ sơ ứng tuyển,A06.drawio,XML và hình trong báo cáo,Đã xuất
+S06,Tuần tự và QA,Tuần tự khi thêm hồ sơ ứng tuyển,S06.drawio,XML và hình trong báo cáo,Đã xuất
+A07,Nghiệp vụ,Hoạt động khi chỉnh sửa hồ sơ,A07.drawio,XML và hình trong báo cáo,Đã xuất
+S07,Tuần tự và QA,Tuần tự khi chỉnh sửa hồ sơ,S07.drawio,XML và hình trong báo cáo,Đã xuất
+A08,Nghiệp vụ,Hoạt động khi tìm kiếm và lọc hồ sơ,A08.drawio,XML và hình trong báo cáo,Đã xuất
+S08,Tuần tự và QA,Tuần tự khi tìm kiếm và lọc hồ sơ,S08.drawio,XML và hình trong báo cáo,Đã xuất
+A09,Nghiệp vụ,Hoạt động khi chuyển trạng thái ứng tuyển,A09.drawio,XML và hình trong báo cáo,Đã xuất
+S09,Tuần tự và QA,Tuần tự khi chuyển trạng thái ứng tuyển,S09.drawio,XML và hình trong báo cáo,Đã xuất
+A10,Nghiệp vụ,Hoạt động khi xóa mềm và khôi phục hồ sơ,A10.drawio,XML và hình trong báo cáo,Đã xuất
+S10,Tuần tự và QA,Tuần tự khi xóa mềm và khôi phục hồ sơ,S10.drawio,XML và hình trong báo cáo,Đã xuất
+A11,Nghiệp vụ,Hoạt động khi nhập hồ sơ từ CSV,A11.drawio,XML và hình trong báo cáo,Đã xuất
+S11,Tuần tự và QA,Tuần tự khi nhập hồ sơ từ CSV,S11.drawio,XML và hình trong báo cáo,Đã xuất
+A12,Nghiệp vụ,Hoạt động khi đặt lịch phỏng vấn,A12.drawio,XML và hình trong báo cáo,Đã xuất
+S12,Tuần tự và QA,Tuần tự khi đặt lịch phỏng vấn,S12.drawio,XML và hình trong báo cáo,Đã xuất
+A13,Nghiệp vụ,Hoạt động khi dời hoặc hủy lịch phỏng vấn,A13.drawio,XML và hình trong báo cáo,Đã xuất
+S13,Tuần tự và QA,Tuần tự khi dời hoặc hủy lịch phỏng vấn,S13.drawio,XML và hình trong báo cáo,Đã xuất
+A14,Nghiệp vụ,Hoạt động khi quản lý phiên bản CV,A14.drawio,XML và hình trong báo cáo,Đã xuất
+S14,Tuần tự và QA,Tuần tự khi quản lý phiên bản CV,S14.drawio,XML và hình trong báo cáo,Đã xuất
+A15,Nghiệp vụ,Hoạt động khi chọn và ghi nhận CV đã gửi,A15.drawio,XML và hình trong báo cáo,Đã xuất
+S15,Tuần tự và QA,Tuần tự khi chọn và ghi nhận CV đã gửi,S15.drawio,XML và hình trong báo cáo,Đã xuất
+A16,Nghiệp vụ,Hoạt động khi đối chiếu CV với mô tả công việc,A16.drawio,XML và hình trong báo cáo,Đã xuất
+S16,Tuần tự và QA,Tuần tự khi đối chiếu CV với mô tả công việc,S16.drawio,XML và hình trong báo cáo,Đã xuất
+A17,Nghiệp vụ,Hoạt động khi áp dụng gợi ý chỉnh CV,A17.drawio,XML và hình trong báo cáo,Đã xuất
+S17,Tuần tự và QA,Tuần tự khi áp dụng gợi ý chỉnh CV,S17.drawio,XML và hình trong báo cáo,Đã xuất
+A18,Nghiệp vụ,Hoạt động khi hỏi AI về dữ liệu cá nhân,A18.drawio,XML và hình trong báo cáo,Đã xuất
+S18,Tuần tự và QA,Tuần tự khi hỏi AI về dữ liệu cá nhân,S18.drawio,XML và hình trong báo cáo,Đã xuất
+A19,Nghiệp vụ,Hoạt động khi xem Tổng quan và việc đến hạn,A19.drawio,XML và hình trong báo cáo,Đã xuất
+S19,Tuần tự và QA,Tuần tự khi xem Tổng quan và việc đến hạn,S19.drawio,XML và hình trong báo cáo,Đã xuất
+A20,Nghiệp vụ,Hoạt động khi phân tích kết quả ứng tuyển,A20.drawio,XML và hình trong báo cáo,Đã xuất
+S20,Tuần tự và QA,Tuần tự khi phân tích kết quả ứng tuyển,S20.drawio,XML và hình trong báo cáo,Đã xuất
+A21,Nghiệp vụ,Hoạt động khi tạo đơn nâng cấp Pro,A21.drawio,XML và hình trong báo cáo,Đã xuất
+S21,Tuần tự và QA,Tuần tự khi tạo đơn nâng cấp Pro,S21.drawio,XML và hình trong báo cáo,Đã xuất
+A22,Nghiệp vụ,Hoạt động khi xử lý thông báo thanh toán,A22.drawio,XML và hình trong báo cáo,Đã xuất
+S22,Tuần tự và QA,Tuần tự khi xử lý thông báo thanh toán,S22.drawio,XML và hình trong báo cáo,Đã xuất
+A23,Nghiệp vụ,Hoạt động khi quản lý trạng thái tài khoản,A23.drawio,XML và hình trong báo cáo,Đã xuất
+S23,Tuần tự và QA,Tuần tự khi quản lý trạng thái tài khoản,S23.drawio,XML và hình trong báo cáo,Đã xuất
+A24,Nghiệp vụ,Hoạt động khi cấp hoặc thu hồi quyền quản trị,A24.drawio,XML và hình trong báo cáo,Đã xuất
+S24,Tuần tự và QA,Tuần tự khi cấp hoặc thu hồi quyền quản trị,S24.drawio,XML và hình trong báo cáo,Đã xuất
+A25,Nghiệp vụ,Hoạt động khi yêu cầu xuất hoặc xóa dữ liệu,A25.drawio,XML và hình trong báo cáo,Đã xuất
+S25,Tuần tự và QA,Tuần tự khi yêu cầu xuất hoặc xóa dữ liệu,S25.drawio,XML và hình trong báo cáo,Đã xuất
+users,Dữ liệu,Mô tả users,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+password_reset_tokens,Dữ liệu,Mô tả password_reset_tokens,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+oauth_identities,Dữ liệu,Mô tả oauth_identities,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+applications,Dữ liệu,Mô tả applications,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+application_events,Dữ liệu,Mô tả application_events,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+interviews,Dữ liệu,Mô tả interviews,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+resumes,Dữ liệu,Mô tả resumes,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+resume_versions,Dữ liệu,Mô tả resume_versions,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+application_resume_links,Dữ liệu,Mô tả application_resume_links,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+resume_optimizations,Dữ liệu,Mô tả resume_optimizations,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+analytics_goals,Dữ liệu,Mô tả analytics_goals,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+chat_messages,Dữ liệu,Mô tả chat_messages,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+ai_usage_events,Dữ liệu,Mô tả ai_usage_events,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+payment_orders,Dữ liệu,Mô tả payment_orders,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+payment_webhook_events,Dữ liệu,Mô tả payment_webhook_events,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+memberships,Dữ liệu,Mô tả memberships,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+membership_events,Dữ liệu,Mô tả membership_events,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+role_audits,Dữ liệu,Mô tả role_audits,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+data_requests,Dữ liệu,Mô tả data_requests,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+request_receipts,Dữ liệu,Mô tả request_receipts,Phụ lục B,"Kiểu, khóa và quy tắc",Đã soạn
+T01.1,Tuần tự và QA,Đăng ký và xác minh,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T01.2,Tuần tự và QA,Đặt lại mật khẩu,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T01.3,Tuần tự và QA,Xuất dữ liệu có hạn,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T01.4,Tuần tự và QA,Xóa tài khoản,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T01.5,Tuần tự và QA,Email đã tồn tại,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T02.1,Tuần tự và QA,Gửi lại yêu cầu tạo,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T02.2,Tuần tự và QA,Cập nhật đồng thời,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T02.3,Tuần tự và QA,Kiểm tra trường nhập,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T02.4,Tuần tự và QA,Khôi phục bị trùng,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T02.5,Tuần tự và QA,Nhập CSV có lỗi,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T03.1,Tuần tự và QA,Dời vòng và xuất lịch,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T03.2,Tuần tự và QA,Khoảng thời gian giao nhau,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T03.3,Tuần tự và QA,Đổi ngày địa phương,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T04.1,Tuần tự và QA,Bảo toàn bản đã gửi,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T04.2,Tuần tự và QA,Chưa nộp hồ sơ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T05.1,Tuần tự và QA,Kiểm chứng gợi ý,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T05.2,Tuần tự và QA,Áp dụng hai lần,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T05.3,Tuần tự và QA,Hết hạn mức,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T06.1,Tuần tự và QA,Đếm theo hồ sơ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T06.2,Tuần tự và QA,Kỳ không có hồ sơ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T06.3,Tuần tự và QA,Mốc đủ bảy ngày,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T06.4,Tuần tự và QA,Sửa mốc phản hồi,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T07.1,Tuần tự và QA,Hỏi lịch có căn cứ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T07.2,Tuần tự và QA,Dịch vụ tắt,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T08.1,Tuần tự và QA,Lưu và tìm lại trên điện thoại,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T08.2,Tuần tự và QA,Bỏ qua hướng dẫn,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T09.1,Tuần tự và QA,Mua và nhận quyền,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T09.2,Tuần tự và QA,Thông báo đồng thời,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T09.3,Tuần tự và QA,Sai tiền hoặc tới trễ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T09.4,Tuần tự và QA,Hai đơn hợp lệ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T09.5,Tuần tự và QA,Lỗi giữa giao dịch,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T10.1,Tuần tự và QA,Hết hạn Pro,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T10.2,Tuần tự và QA,Hỗ trợ đơn đã trả,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T11.1,Tuần tự và QA,Cách ly hai chủ,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T11.2,Tuần tự và QA,Bảo vệ quản trị cuối,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T11.3,Tuần tự và QA,Kiểm tra biểu mẫu,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T12.1,Tuần tự và QA,Phân trang và giữ lọc,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T12.2,Tuần tự và QA,Bàn phím và màn hình,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T13.1,Tuần tự và QA,AI gián đoạn,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T13.2,Tuần tự và QA,Mất mạng sau lưu,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T13.3,Tuần tự và QA,Thư gửi chậm,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T14.1,Tuần tự và QA,Cài sạch và nạp lại,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
+T14.2,Tuần tự và QA,Phục hồi bản sao thử,Phụ lục C,"Điều kiện, thao tác và kết quả kỳ vọng","Đã soạn, chưa chạy"
