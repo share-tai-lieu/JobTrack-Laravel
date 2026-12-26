@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InterviewController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Middleware\ActiveAccount;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,8 @@ Route::middleware(['auth', ActiveAccount::class])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [ApplicationController::class, 'dashboard'])->name('dashboard');
     Route::get('/analytics', [ApplicationController::class, 'analytics'])->name('analytics');
+    Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+    Route::get('/compare', [JobController::class, 'compare'])->name('jobs.compare');
     Route::get('/applications/trash', [ApplicationController::class, 'index'])->name('applications.trash');
     Route::post('/applications/{application}/restore', [ApplicationController::class, 'restore'])->name('applications.restore');
     Route::resource('applications', ApplicationController::class);

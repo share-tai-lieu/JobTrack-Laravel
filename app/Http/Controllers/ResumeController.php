@@ -11,10 +11,38 @@ class ResumeController extends Controller
 {
     public function index(Request $request)
     {
-        $resumes = $request->user()->resumes()->with(['versions' => fn ($q) => $q->orderByDesc('number')])
-            ->orderByDesc('is_master')->latest('updated_at')->get();
+        $user = $request->user();
+        $options = $request->validate([
+            'q' => 'nullable|string|max:200', 'filter' => 'nullable|in:all,master,linked,archived',
+            'mode' => 'nullable|in:list,grid', 'size' => 'nullable|integer|in:10,20,50',
+        ]);
+        $filter = $options['filter'] ?? 'all';
+        $mode = $options['mode'] ?? 'list';
+        $links = $user->applications()->join('application_resume_links as links', 'links.application_id', '=', 'applications.id')
+            ->where('links.user_id', $user->id)
+            ->where(fn ($q) => $q->where('links.is_current', true)->orWhereNotNull('links.submitted_at'))
+            ->select('applications.id', 'applications.company', 'applications.position', 'links.resume_version_id')
+            ->distinct()->get()->groupBy('resume_version_id');
+        $query = ResumeVersion::where('resume_versions.user_id', $user->id)
+            ->join('resumes', 'resumes.id', '=', 'resume_versions.resume_id')
+            ->select('resume_versions.*', 'resumes.name', 'resumes.archived_at', 'resumes.is_master');
+        $total = (clone $query)->count();
+        if ($filter === 'master') {
+            $query->where('is_master', true);
+        } elseif ($filter === 'linked') {
+            $query->whereIn('resume_versions.id', $links->keys());
+        } elseif ($filter === 'archived') {
+            $query->whereNotNull('archived_at');
+        }
+        if (isset($options['q'])) {
+            $text = '%'.addcslashes($options['q'], '\\%_').'%';
+            $query->where(fn ($q) => $q->where('resumes.name', 'ilike', $text)
+                ->orWhere('snapshot->title', 'ilike', $text)->orWhere('snapshot->skills', 'ilike', $text));
+        }
+        $versions = $query->orderByDesc('is_master')->orderByDesc('resume_versions.created_at')
+            ->orderByDesc('resume_versions.id')->paginate((int) ($options['size'] ?? 10))->appends($options);
 
-        return view('resumes.index', compact('resumes'));
+        return view('resumes.index', compact('versions', 'links', 'total', 'options', 'mode', 'filter'));
     }
 
     public function create()

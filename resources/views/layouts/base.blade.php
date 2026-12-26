@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#294edb">
     <title>@yield('title', 'Theo dõi ứng tuyển') · JobTrack</title>
-    <link rel="icon" type="image/svg+xml" href="/jobtrack.svg">
+    <link rel="icon" type="image/png" href="{{ asset('jobtrack.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>

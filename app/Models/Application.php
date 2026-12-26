@@ -32,6 +32,19 @@ class Application extends Model
             : [$this->status => self::LABELS[$this->status]];
     }
 
+    public function companyInitials(): string
+    {
+        $name = trim($this->company);
+        $short = preg_replace('/^Công ty\s+(?:TNHH|cổ phần|CP)?\s*/iu', '', $name) ?: $name;
+        $words = preg_split('/\s+/u', $short);
+        $last = end($words);
+        if (preg_match('/^[A-ZĐ]{2,3}$/u', $last)) {
+            return $last;
+        }
+
+        return collect(array_slice($words, 0, 2))->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(ApplicationEvent::class);

@@ -1,0 +1,79 @@
+html:has(.workspace) { font-size:16px; }
+.brand { color:#191b1f; font:700 20px/1.3 'Inter Variable', sans-serif; letter-spacing:-.03em; gap:10px; }
+.brand img { width:34px; height:34px; flex:none; object-fit:contain; padding:3px; border-radius:9px; border:1px solid #e3e7ee; background:#faf9f4; }
+.workspace {
+    --ink:#191b1f;
+    --text:#343d4c;
+    --muted:#5b6478;
+    --line:#e2e6ef;
+    --primary:#294edb;
+    --soft:#edf2ff;
+    --surface:#fff;
+    --paper:#f8f9fb;
+    min-height:100dvh;
+    display:grid;
+    grid-template-columns:224px minmax(0,1fr);
+    background:var(--surface);
+    color:var(--ink);
+    font:400 14px/1.5 'Inter Variable', 'Segoe UI', sans-serif;
+}
+.workspace .jt-main { width:100%; max-width:1468px; margin-inline:auto; padding:30px 34px 92px; }
+.jt-main .page-title h1 { font-size:26px; font-weight:600; }
+.jt-main .card { border-radius:10px; box-shadow:none; }
+.jt-main .card h2 { font-size:16px; font-weight:600; }
+.workspace .btn { min-height:38px; font-size:14px; font-weight:600; padding:8px 14px; border-radius:8px; }
+.workspace .btn.ghost { font-weight:500; color:var(--ink); border-color:var(--line); }
+.jt-side { position:sticky; top:0; align-self:start; height:100dvh; display:flex; flex-direction:column; background:var(--paper); border-right:1px solid var(--line); padding:25px 14px; overflow-y:auto; }
+.jt-brand-row, .jt-account button, .jt-panel header { display:flex; align-items:center; justify-content:space-between; }
+.jt-toggle,.jt-panel header button { display:grid; place-items:center; height:34px; width:32px; color:var(--muted); border-radius:8px; }
+.jt-side svg.lucide { width:17px; height:17px; stroke-width:1.8; }
+.jt-side .jt-toggle svg { stroke-width:1.35; width:19px; height:19px; }
+#jt-links { display:flex; flex:1; flex-direction:column; margin-top:47px; gap:12px; }
+.jt-side nav { display:grid; gap:4px; }
+.jt-nav-item { display:flex; align-items:center; gap:12px; width:100%; min-height:39px; border-radius:8px; padding:7px 14px; color:var(--muted); font-size:14px; font-weight:450; white-space:nowrap; }
+.jt-nav-item small { margin-left:auto; padding:0 7px; background:#dfe7ff; color:var(--primary); border-radius:6px; line-height:20px; font-size:12px; }
+.jt-nav-item:hover,.jt-toggle:hover,.jt-panel header button:hover { background:#e9edf5; color:var(--ink); }
+.jt-nav-item[aria-current] { background:var(--soft); color:var(--primary); font-weight:600; }
+.jt-trash { margin-top:auto; }
+.jt-account { padding-top:20px; border-top:1px solid var(--line); }
+.jt-account button { gap:10px; font-weight:600; font-size:13px; }
+.jt-account b { width:38px; height:38px; border-radius:50%; color:var(--primary); background:var(--soft); display:grid; place-items:center; font-weight:600; }
+.jt-account button:hover { color:var(--primary); }
+.jt-ask { position:fixed; right:30px; bottom:24px; display:flex; align-items:center; gap:9px; padding:0 18px; height:44px; color:white; font-weight:650; background:#294bce; border-radius:24px; box-shadow:0 6px 20px #172b6e33, 0 2px 5px #1528641c; z-index:8; }
+.jt-ask:hover { background:#173ab8; }
+.workspace:has(form[data-draft]) .jt-ask { display:none; }
+.jt-panel { margin:auto; width:min(390px,92vw); padding:22px; border-radius:14px; background:#fff; color:var(--ink); box-shadow:0 24px 80px #0f19372b; }
+.jt-panel::backdrop { background:#10172955; }
+.jt-panel header,.jt-panel p { margin-bottom:16px; }
+.jt-panel h2 { font-size:18px; font-weight:650; }
+.jt-panel a { padding:12px 8px; display:flex; align-items:center; gap:10px; border-radius:8px; }
+.jt-panel a:hover { background:var(--soft); }
+.jt-panel a svg,.jt-panel a b { color:var(--primary); }
+.jt-panel a b { margin-left:auto; }
+@media (min-width:901px) {
+    .workspace.is-compact { grid-template-columns:72px minmax(0,1fr); }
+    .is-compact .jt-side { padding-inline:10px; }
+    .is-compact .jt-side :is(.brand,span,small) { display:none; }
+    .is-compact :is(.jt-brand-row,.jt-nav-item,.jt-account) { display:flex; justify-content:center; }
+}
+@media (max-width:1150px) {
+    .workspace .jt-main { padding:24px 22px 86px; }
+}
+@media (max-width:900px) {
+    .workspace { display:block; }
+    .jt-side { position:relative; height:auto; padding:12px 18px; border:0; border-bottom:1px solid var(--line); }
+    #jt-links { margin-top:16px; }
+    .jt-side:has(.jt-toggle[aria-expanded="false"]) #jt-links { display:none; }
+    .jt-account { padding-top:10px; }
+}
+@media (max-width:600px) {
+    .workspace .jt-main { padding:20px 15px 86px; }
+    .workspace .card { padding:16px; }
+    .jt-main .page-title h1 { font-size:23px; }
+    .jt-ask { position:absolute; top:9px; bottom:auto; right:62px; height:40px; width:40px; justify-content:center; padding:0; box-shadow:none; }
+    .jt-ask span { display:none; }
+}
+@media print {
+    .workspace .jt-main { padding:0; max-width:none; }
+    .jt-side,.jt-ask { display:none; }
+}

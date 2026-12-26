@@ -17,11 +17,51 @@ class InterviewController extends Controller
     {
         $user = $request->user();
         $jobs = $user->applications()->whereIn('status', Application::ACTIVE)->orderBy('company')->get();
-        $meetings = Tracking::interviews($user)
-            ->orderByRaw("case when status='Scheduled' and starts_at >= now() then 0 else 1 end")
-            ->orderBy('starts_at')->paginate(20);
+        $filters = array_filter($request->validate([
+            'mode' => 'nullable|in:list,week,month',
+            'day' => 'nullable|date_format:Y-m-d|after:1900-01-01|before:2200-01-01',
+            'category' => 'nullable|in:all,today,upcoming,completed,overdue,cancelled',
+            'company' => 'nullable|string|max:250',
+            'format' => ['nullable', Rule::in(array_keys(Interview::FORMATS))],
+            'size' => 'nullable|integer|in:10,20,50',
+        ]), fn ($value) => $value !== null);
+        $mode = $filters['mode'] ?? 'list';
+        $category = $filters['category'] ?? 'all';
+        $today = today($user->timezone)->toImmutable();
+        $day = isset($filters['day']) ? Carbon::parse($filters['day'], $user->timezone)->toImmutable() : $today;
+        $start = ($mode === 'month' ? $day->startOfMonth() : $day)->startOfWeek(Carbon::MONDAY);
+        $end = $mode === 'month' ? $start->addWeeks(6) : $start->addWeek();
+        $query = Tracking::interviews($user);
+        $companies = $user->applications()->whereHas('interviews')->distinct()->orderBy('company')->pluck('company');
+        if (isset($filters['format'])) {
+            $query->where('format', $filters['format']);
+        }
+        if (isset($filters['company'])) {
+            $query->whereHas('application', fn ($q) => $q->where('company', $filters['company']));
+        }
 
-        return view('calendar', compact('jobs', 'meetings'));
+        // A scheduled interview belongs to exactly one local calendar day group.
+        $bucket = "case when status='Completed' then 'completed' when status='Cancelled' then 'cancelled'
+            when starts_at < ? then 'overdue' when starts_at < ? then 'today' else 'upcoming' end";
+        $bounds = [$today->utc(), $today->addDay()->utc()];
+        $counts = (clone $query)->toBase()->selectRaw("$bucket as category, count(*) as total", $bounds)
+            ->groupBy('category')->pluck('total', 'category');
+        $counts['all'] = $counts->sum();
+        if ($category !== 'all') {
+            $query->whereRaw("($bucket) = ?", [...$bounds, $category]);
+        }
+        if ($mode !== 'list') {
+            $query->where('starts_at', '>=', $start->utc())->where('starts_at', '<', $end->utc());
+        }
+        $query->select('interviews.*')->selectRaw("$bucket as category", $bounds)->orderBy('starts_at')->orderBy('id');
+        if ($request->boolean('export')) {
+            return $this->calendarFile($query->get(), 'calendar');
+        }
+        $meetings = $mode === 'list'
+            ? $query->paginate((int) ($filters['size'] ?? 10))->appends($filters)
+            : $query->get()->groupBy(fn ($meeting) => $meeting->starts_at->tz($user->timezone)->toDateString());
+
+        return view('calendar', compact('jobs', 'meetings', 'filters', 'companies', 'mode', 'category', 'today', 'day', 'start', 'counts'));
     }
 
     public function edit(Request $request, string $interview)
@@ -78,17 +118,27 @@ class InterviewController extends Controller
     public function ics(Request $request, string $interview)
     {
         $meeting = Tracking::interviews($request->user())->findOrFail($interview);
+
+        return $this->calendarFile([$meeting], $meeting->id);
+    }
+
+    private function calendarFile(iterable $meetings, string $filename)
+    {
         $stamp = 'Ymd\THis\Z';
-        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JobTrack//Calendar//VI', 'BEGIN:VEVENT',
-            'UID:'.$meeting->id.'@jobtrack', 'SEQUENCE:'.($meeting->version - 1),
-            'DTSTAMP:'.now()->utc()->format($stamp), 'DTSTART:'.$meeting->starts_at->utc()->format($stamp),
-            'DTEND:'.$meeting->starts_at->utc()->addMinutes($meeting->duration_minutes)->format($stamp),
-            'SUMMARY:'.$this->escape($meeting->title.' · '.$meeting->application->company),
-            'LOCATION:'.$this->escape((string) $meeting->location),
-            'STATUS:'.($meeting->status === 'Cancelled' ? 'CANCELLED' : 'CONFIRMED'), 'END:VEVENT', 'END:VCALENDAR'];
+        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JobTrack//Calendar//VI'];
+        foreach ($meetings as $meeting) {
+            array_push($lines, 'BEGIN:VEVENT',
+                'UID:'.$meeting->id.'@jobtrack', 'SEQUENCE:'.($meeting->version - 1),
+                'DTSTAMP:'.now()->utc()->format($stamp), 'DTSTART:'.$meeting->starts_at->utc()->format($stamp),
+                'DTEND:'.$meeting->starts_at->utc()->addMinutes($meeting->duration_minutes)->format($stamp),
+                'SUMMARY:'.$this->escape($meeting->title.' · '.$meeting->application->company),
+                'LOCATION:'.$this->escape((string) $meeting->location),
+                'STATUS:'.($meeting->status === 'Cancelled' ? 'CANCELLED' : 'CONFIRMED'), 'END:VEVENT');
+        }
+        $lines[] = 'END:VCALENDAR';
 
         return response(implode("\r\n", $lines)."\r\n", 200, ['Content-Type' => 'text/calendar; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="jobtrack-'.$meeting->id.'.ics"']);
+            'Content-Disposition' => 'attachment; filename="jobtrack-'.$filename.'.ics"']);
     }
 
     private function escape(string $value): string

@@ -1,16 +1,34 @@
 import {
-    createIcons, ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Check, Plus, BriefcaseBusiness,
-    CalendarDays, BadgeCheck, Layers, Zap, Box, BellRing, BookmarkPlus, Files, CalendarCheck,
-    LayoutDashboard, ChartNoAxesCombined, LogOut, CircleCheck, ChevronRight, ListChecks,
-    Inbox, Trash2, Search, Pencil, History, Download, Printer,
+    createIcons,
+    Archive, ArchiveRestore, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight,
+    BadgeCheck, Banknote, BellRing, BookmarkPlus, Box, BriefcaseBusiness, CalendarCheck,
+    CalendarDays, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, CircleCheck, ClipboardList,
+    Clock, Clock3, Columns2, Columns3, Download, Ellipsis, Eye,
+    FileText, Files, Funnel, Globe, History, Inbox,
+    Layers, LayoutDashboard, LayoutGrid, List, ListChecks, LogOut, MapPin,
+    MessageCircle, PanelLeft, Pencil, Phone, Plus, Printer, RefreshCw,
+    Search, SlidersHorizontal, Star, Target, Trash2, TrendingUp, Video,
+    Wrench, X, Zap,
 } from 'lucide';
+import './shell.js';
+import './applications.js';
+import './sections.js';
+import './compare.js';
 
-createIcons({ icons: {
-    ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Check, Plus, BriefcaseBusiness, CalendarDays,
-    BadgeCheck, Layers, Zap, Box, BellRing, BookmarkPlus, Files, CalendarCheck,
-    LayoutDashboard, ChartNoAxesCombined, LogOut, CircleCheck, ChevronRight, ListChecks,
-    Inbox, Trash2, Search, Pencil, History, Download, Printer,
-} });
+const icons = {
+    Archive, ArchiveRestore, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight,
+    BadgeCheck, Banknote, BellRing, BookmarkPlus, Box, BriefcaseBusiness, CalendarCheck,
+    CalendarDays, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, CircleCheck, ClipboardList,
+    Clock, Clock3, Columns2, Columns3, Download, Ellipsis, Eye,
+    FileText, Files, Funnel, Globe, History, Inbox,
+    Layers, LayoutDashboard, LayoutGrid, List, ListChecks, LogOut, MapPin,
+    MessageCircle, PanelLeft, Pencil, Phone, Plus, Printer, RefreshCw,
+    Search, SlidersHorizontal, Star, Target, Trash2, TrendingUp, Video,
+    Wrench, X, Zap,
+};
+const renderIcons = () => createIcons({ icons });
+renderIcons();
+document.addEventListener('jt:icons', renderIcons);
 
 const date = document.querySelector('#applied_at');
 const status = document.querySelector('#status');
@@ -24,15 +42,6 @@ if (date && status) {
 }
 
 let dirty = false;
-const options = document.querySelector('.filter-options');
-if (options) {
-    const screen = matchMedia('(max-width: 600px)');
-    const toggleFilters = () => {
-        options.open = !screen.matches || !options.hasAttribute('data-compact');
-    };
-    screen.addEventListener('change', toggleFilters);
-    toggleFilters();
-}
 document.querySelectorAll('details').forEach(el => {
     el.querySelectorAll('input,textarea,select').forEach(field =>
         field.addEventListener('invalid', () => { el.open = true; }));

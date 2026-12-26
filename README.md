@@ -25,18 +25,26 @@ Những lần sau chỉ cần bật Docker Desktop và chạy `docker compose up
 5. Ghi nhận phản hồi và chuyển trạng thái sang Phỏng vấn. Mở Phân tích, chọn một chỉ số để xem danh sách gốc. Xóa mềm hồ sơ, kiểm tra lịch bị ẩn rồi khôi phục trong Thùng rác.
 6. Đăng xuất, tạo tài khoản thứ hai. Kiểm tra danh sách riêng và thử mở đường dẫn hồ sơ đầu tiên. Máy chủ phải trả 404.
 
+## Dùng JD thực tế
+
+Mở **Tổng quan → Nhập từ link** hoặc **Công cụ → Nhập từ link**. Chọn **Dùng JD này** hoặc dán đường dẫn tin tuyển dụng. Xem lại các trường trong biểu mẫu rồi bấm **Lưu hồ sơ**. Trạng thái ban đầu là **Đã lưu**. Chỉ chuyển sang **Đã nộp** sau khi đã ứng tuyển ở trang gốc.
+
+Ba bản tóm tắt TopCV được kiểm tra ngày 26/12/2026 gồm [Ô tô CKC](https://www.topcv.vn/viec-lam/ke-toan-truong-chi-tuyen-nu-nhan-viec-ngay/2370180.html), [Đại Dương](https://www.topcv.vn/viec-lam/truong-phong-ke-toan/2369329.html) và [Minh Giao](https://www.topcv.vn/viec-lam/ke-toan-truong/2377736.html). Dữ liệu nằm trong `config/job_listings.php`. JobTrack nhận diện tin theo tên miền TopCV và mã tin, kể cả khi link có tham số giới thiệu. Các tin chỉ ghi ngày hết hạn được điền sẵn lúc 23:59 giờ Việt Nam. Hãy kiểm tra lại mức lương, hạn nộp và điều kiện ở tin gốc vì thông tin có thể thay đổi.
+
+Danh sách này được cập nhật thủ công. Link khác chỉ điền các trường nhận diện được. Ứng dụng không tự tải trang ngoài. Trong **Đối chiếu CV & JD**, chọn một hồ sơ và phiên bản CV để đọc song song, rồi nhập từ khóa cách nhau bằng dấu phẩy. Trình duyệt tìm cụm từ trong hai văn bản. Nút **Hỏi AI** hiện mở các câu hỏi có sẵn dựa trên số liệu của tài khoản. Hai chức năng này chưa kết nối mô hình AI.
+
 ## Phạm vi bản đầu
 
 | Phần | Đã có | Còn lại trong báo cáo |
 |---|---|---|
 | Trang chủ, tài khoản | Đăng ký, đăng nhập, đăng xuất, giới hạn yêu cầu, kiểm tra trạng thái, phiên PostgreSQL | Xác minh email, khôi phục mật khẩu, Google, cài đặt tài khoản, xuất và xóa dữ liệu, trang chính sách |
-| Hồ sơ | Nhập tay, 7 trạng thái, lịch sử, chống lưu lặp, kiểm tra phiên bản và trùng tin, tìm kiếm, lọc, sắp xếp, phân trang, thùng rác | Hiệu chỉnh mốc lịch sử, nhập CSV |
-| Lịch | Danh sách nhiều vòng, cảnh báo trùng, dời, hoàn tất, hủy, xuất ICS theo UTC | Lịch tuần và tháng, xóa lịch nhầm, hỗ trợ toàn bộ múi giờ và chuyển giờ mùa hè |
-| Kho CV | Tạo từ văn bản, phiên bản, bản chính, lưu trữ, liên kết và ghi nhận đã gửi, in qua trình duyệt | Nhân bản thành CV khác, PDF phía máy chủ, đối chiếu và cải thiện CV theo JD |
+| Hồ sơ | Nhập tay, nhập tin có sẵn từ link, 7 trạng thái, lịch sử, chống lưu lặp, kiểm tra phiên bản và trùng tin, tìm kiếm, lọc, sắp xếp, phân trang, Pipeline theo trang, xuất CSV và thùng rác | Hiệu chỉnh mốc lịch sử, nhập CSV |
+| Lịch | Danh sách nhiều vòng, lịch tuần và tháng, cảnh báo trùng, dời, hoàn tất, hủy, xuất ICS theo UTC | Xóa lịch nhầm, hỗ trợ toàn bộ múi giờ và chuyển giờ mùa hè |
+| Kho CV | Tạo từ văn bản, phiên bản, bản chính, lưu trữ, liên kết và ghi nhận đã gửi, in qua trình duyệt, đối chiếu từ khóa với JD | Nhân bản thành CV khác, PDF phía máy chủ, góp ý cải thiện CV theo JD |
 | Tổng quan và phân tích | Việc đến hạn, chờ phản hồi, lịch gần nhất, số liệu theo ngày nộp và nguồn, truy ngược hồ sơ | Mục tiêu tuần và tháng, Hỏi AI |
 | Quản trị và thương mại | Tài khoản ứng viên mặc định Free | Phân quyền vận hành, nhật ký, hỗ trợ, Pro, thanh toán, webhook, đối soát và hạn mức AI |
 
-Trang chủ sử dụng ví dụ minh họa cố định. Màn hình sau đăng nhập truy vấn PostgreSQL theo chủ sở hữu. Người dùng tự ghi nguồn tin. Dự án không tự đăng nhập các trang tuyển dụng hoặc tự nộp đơn.
+Trang chủ sử dụng ví dụ minh họa cố định. Màn hình sau đăng nhập truy vấn PostgreSQL theo chủ sở hữu. Danh mục JD dùng chung chỉ trở thành hồ sơ cá nhân khi người dùng lưu. Dự án không tự đăng nhập các trang tuyển dụng hoặc tự nộp đơn.
 
 ## Kiểm thử
 

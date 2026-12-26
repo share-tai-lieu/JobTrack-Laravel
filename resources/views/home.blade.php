@@ -48,9 +48,9 @@
 </div></section>
 <section class="wrap faq" id="faq">
     <h2>Câu hỏi thường gặp</h2>
-    <details><summary>JobTrack có tự lấy tin từ các trang tuyển dụng không?</summary><p>Bạn tự nhập thông tin và dán liên kết từ TopCV, LinkedIn hoặc nguồn khác. JobTrack không đăng nhập vào các trang đó hay nộp hồ sơ thay bạn.</p></details>
+    <details><summary>JobTrack có tự lấy tin từ các trang tuyển dụng không?</summary><p>Trong mục Nhập từ link, JobTrack tự điền những tin TopCV đã có bản tóm tắt. Với tin khác, bạn dán liên kết rồi bổ sung thông tin. JobTrack không đăng nhập vào trang tuyển dụng hay nộp hồ sơ thay bạn.</p></details>
     <details><summary>Tôi có phải trả phí để bắt đầu?</summary><p>Bạn có thể tạo tài khoản, lưu hồ sơ, lập lịch phỏng vấn và quản lý CV miễn phí. Bản dùng thử này chưa mở bán gói Pro.</p></details>
-    <details><summary>Tôi có thể khôi phục hồ sơ đã xóa không?</summary><p>Vào Hồ sơ ứng tuyển, mở Thùng rác rồi chọn Khôi phục. Lịch và phiên bản CV liên quan vẫn được giữ lại.</p></details>
+    <details><summary>Tôi có thể khôi phục hồ sơ đã xóa không?</summary><p>Mở Thùng rác trên thanh điều hướng rồi chọn Khôi phục. Lịch và phiên bản CV liên quan vẫn được giữ lại.</p></details>
 </section>
 <footer class="wrap flex items-center justify-between"><x-brand/><a class="link" href="#overview">Về đầu trang <i data-lucide="arrow-up"></i></a></footer>
 @endsection

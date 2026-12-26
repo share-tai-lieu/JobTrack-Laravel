@@ -120,7 +120,8 @@ class ApplicationWorkflow
                     $q->where('normalized_url', $app->normalized_url);
                 }
                 if ($hasCode) {
-                    $q->orWhere(['source_normalized' => $app->source_normalized, 'job_code_normalized' => $app->job_code_normalized]);
+                    $q->orWhere(fn ($pair) => $pair->where('source_normalized', $app->source_normalized)
+                        ->where('job_code_normalized', $app->job_code_normalized));
                 }
             })->first();
         if ($duplicate) {

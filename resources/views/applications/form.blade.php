@@ -1,9 +1,18 @@
 @extends('layouts.app')
 @section('title',$app->exists?'Cập nhật hồ sơ':'Thêm hồ sơ')
-@section('subtitle','Các trường có dấu * là bắt buộc. Giờ theo tài khoản Việt Nam.')
+@section('subtitle','Các trường có dấu * là bắt buộc. Múi giờ của bạn · '.auth()->user()->timezone)
 @section('content')
 @php($cancel=$app->exists?route('applications.show',$app):route('applications.index',session('jobs_filters',[])))
 <form class="flow" method="post" data-draft action="{{ $app->exists?route('applications.update',$app):route('applications.store') }}">
+    @if(!$app->exists && $app->url)
+        <p class="notice"><i data-lucide="globe"></i>
+            @if($app->job_description)
+                Đã điền từ bản tóm tắt TopCV. Hạn nộp tạm đặt lúc 23:59 giờ Việt Nam. Hãy kiểm tra trước khi lưu.
+            @else
+                Tin này chưa có bản tóm tắt. Đường dẫn đã được điền, bạn hãy bổ sung công ty, vị trí và JD.
+            @endif
+        </p>
+    @endif
     <x-receipt :version="$app->version"/>
     @if($app->exists) @method('PUT') @endif
     <section class="card flow">
@@ -41,7 +50,7 @@
             <x-field name="notes" class="wide" label="Ghi chú" type="textarea" rows="3" :value="$app->notes"/>
         </div>
     </section>
-    <details class="card" @if($errors->any()) open @endif>
+    <details class="card" @if($errors->any() || (!$app->exists && $app->url)) open @endif>
         <summary>Chi tiết công việc và mức lương</summary>
         <div class="fields mt-5">
             <x-field name="location" label="Địa điểm" :value="$app->location"/>

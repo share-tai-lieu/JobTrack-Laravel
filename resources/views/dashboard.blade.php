@@ -1,46 +1,111 @@
 @extends('layouts.app')
 @section('title','Tổng quan')
-@section('subtitle'){{ now(auth()->user()->timezone)->format('d/m/Y') }} · Xin chào, {{ auth()->user()->name }}@endsection
-@section('actions')
-<a class="btn" href="{{ route('applications.create') }}"><i data-lucide="plus"></i>{{ $counts->sum()?'Thêm hồ sơ':'Thêm hồ sơ đầu tiên' }}</a>
-@endsection
 @section('content')
-@if(!$counts->sum())
-<div class="welcome card">
-    <img src="/jobtrack.svg" alt="" width="48" height="48">
-    <h2>Bắt đầu từ một công việc bạn quan tâm</h2>
-    <p>Chỉ cần tên công ty và vị trí để lưu tin. Bạn có thể thêm ngày nộp, lịch hẹn và CV sau.</p>
-    <a href="{{ route('applications.create') }}" class="link">Lưu công việc ngay <i data-lucide="arrow-right"></i></a>
-</div>
-@else
-<div class="status-list">
-    @foreach(\App\Models\Application::LABELS as $key=>$label)
-    <a href="{{ route('applications.index',['status'=>$key]) }}" class="card"><span class="dot {{ $key }}"></span>{{ $label }}<strong>{{ $counts[$key]??0 }}</strong></a>
-    @endforeach
-</div>
-@endif
-<div class="cols">
-    <div class="flow">
-        <section class="card">
-            <h2><i data-lucide="list-checks"></i> Cần hành động <span class="counter">{{ $actions->count() }}</span></h2>
-            @forelse($actions as $row)
-                <x-job :app="$row['app']" :reasons="$row['reasons']"/>
-            @empty <x-empty icon="circle-check">Hôm nay bạn chưa có việc đến hạn.</x-empty> @endforelse
+<div class="jt-dashboard">
+    <header class="dash-heading">
+        <h1>Tổng quan</h1>
+        <div class="dash-actions">
+            <a class="dash-button" href="{{ route('jobs.compare') }}">Đối chiếu CV</a>
+            <a class="dash-button" href="{{ route('jobs.index') }}"><i data-lucide="globe" aria-hidden="true"></i>Nhập từ link</a>
+            <a class="dash-button dash-primary" href="{{ route('applications.create') }}">
+                <i data-lucide="plus" aria-hidden="true"></i>{{ $total ? 'Thêm hồ sơ' : 'Thêm hồ sơ đầu tiên' }}
+            </a>
+        </div>
+    </header>
+    <time class="dash-today" datetime="{{ $today->toDateString() }}">{{ ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][$today->dayOfWeek] }}, {{ $today->format('j') }} tháng {{ $today->format('n') }}</time>
+
+    <section class="dash-metrics" aria-label="Tổng quan ứng tuyển">
+        <a href="{{ route('applications.index') }}"><strong>{{ $total }}</strong><span>Tổng hồ sơ</span></a>
+        <a href="{{ route('calendar') }}"><strong>{{ $upcomingCount }}</strong><span>Phỏng vấn sắp tới</span></a>
+        <a href="{{ route('applications.index',['metric'=>'Offer']) }}"><strong>{{ $offers }}</strong><span>Đề nghị nhận việc</span></a>
+        <a href="{{ route('analytics') }}"><strong>{{ $responseRate }}</strong><span>Tỷ lệ phản hồi</span></a>
+    </section>
+
+    <div class="dash-priority">
+        <section class="dash-panel dash-tasks">
+            <header><h2>Việc cần làm</h2><span>{{ $tasks->count() }}</span></header>
+            @forelse($tasks->take(3) as $task)
+                @include('dashboard.task')
+            @empty
+                <div class="dash-empty">
+                    <p>Không có việc cần làm.</p>
+                    <a class="dash-link" href="{{ route('jobs.index') }}">Xem JD thực tế từ TopCV</a>
+                </div>
+            @endforelse
+            @if($tasks->count() > 3)
+                <details>
+                    <summary class="dash-link"><span>Xem thêm {{ $tasks->count() - 3 }} việc</span><span>Thu gọn</span></summary>
+                    @foreach($tasks->skip(3) as $task)
+                        @include('dashboard.task')
+                    @endforeach
+                </details>
+            @endif
         </section>
-        <section class="card">
-            <div class="spread"><h2>Hồ sơ gần đây</h2><a class="link" href="{{ route('applications.index') }}">Xem tất cả <i data-lucide="arrow-right"></i></a></div>
-            @forelse($recent as $app)<x-job :app="$app"/>@empty<x-empty>Hồ sơ mới sẽ xuất hiện ở đây.</x-empty>@endforelse
+
+        <section class="dash-panel dash-schedule">
+            <header>
+                <h2><i data-lucide="calendar-days" aria-hidden="true"></i>Phỏng vấn sắp tới</h2>
+                @if($next)<a class="dash-link" href="{{ route('calendar') }}">Xem tất cả</a>@endif
+            </header>
+            @if($next)
+                @php($local = $next->starts_at->tz($today->timezone))
+                <a class="dash-meeting" href="{{ route('interviews.edit',$next) }}">
+                    <time datetime="{{ $local->toIso8601String() }}"><span>Tháng {{ $local->format('n') }}</span><strong>{{ $local->format('j') }}</strong></time>
+                    <div>
+                        <h3>{{ $next->title }}</h3>
+                        <p>{{ $next->application->company }} · {{ $next->application->position }}</p>
+                        <div class="dash-time"><strong>{{ $local->format('H:i') }}</strong> · {{ $next->format === 'Online' ? 'Online' : $next::FORMATS[$next->format] }}</div>
+                    </div>
+                </a>
+                <div class="dash-schedule-footer">
+                    <div>
+                        <span>Giờ của bạn · {{ $today->timezoneName }}</span>
+                        <small>
+                            @if($next->timezone !== $today->timezoneName)
+                                {{ $next->starts_at->tz($next->timezone)->format('H:i d/m/Y') }} · {{ $next->timezone }}
+                            @else
+                                {{ $local->format('H:i · d/m/Y') }}
+                            @endif
+                        </small>
+                    </div>
+                    <a href="{{ route('calendar') }}">Xem lịch</a>
+                </div>
+            @else
+                <div class="dash-empty">
+                    <p>Chưa có lịch phỏng vấn</p>
+                    <a class="dash-link" href="{{ route('applications.index') }}">Xem hồ sơ</a>
+                </div>
+            @endif
         </section>
     </div>
-    <section class="card">
-        <h2><i data-lucide="calendar-days"></i> Lịch sắp tới</h2>
-        @forelse($next as $meeting)
-            <a href="{{ route('interviews.edit',$meeting) }}" class="meeting">
-                <span class="day"><b>{{ $meeting->starts_at->tz(auth()->user()->timezone)->format('d') }}</b>THG {{ $meeting->starts_at->tz(auth()->user()->timezone)->format('m') }}</span>
-                <div><b>{{ $meeting->title }}</b><small>{{ $meeting->application->company }} · {{ $meeting->starts_at->tz(auth()->user()->timezone)->format('H:i') }}</small></div>
+
+    <section class="dash-panel dash-recent">
+        @if($suggestions->isNotEmpty())
+        <header><h2>JD gợi ý từ TopCV</h2><a class="dash-link" href="{{ route('jobs.index') }}">Xem tất cả</a></header>
+        @foreach($suggestions as $job)
+            <a class="dash-row" href="{{ route('applications.create', ['listing_url' => $job->url]) }}">
+                <span class="dash-initial" aria-hidden="true">{{ $job->companyInitials() }}</span>
+                <span class="dash-job"><strong>{{ $job->position }}</strong><span>{{ $job->company }} · {{ $job->salary_text }}</span></span>
+                <span class="dash-status" data-status="Saved">Dùng JD</span>
+                <span class="dash-open" aria-hidden="true">→</span>
             </a>
-        @empty<x-empty icon="calendar-days">Chưa có lịch phỏng vấn sắp tới.</x-empty>@endforelse
-        <a href="{{ route('calendar') }}" class="btn ghost w-full">Mở lịch phỏng vấn</a>
+        @endforeach
+        @else
+        <header><h2>Hồ sơ gần đây</h2><a class="dash-link" href="{{ route('applications.index') }}">Xem tất cả</a></header>
+        @forelse($recent as $app)
+            <a class="dash-row" href="{{ route('applications.show',$app) }}">
+                <span class="dash-initial" aria-hidden="true">{{ $app->companyInitials() }}</span>
+                <span class="dash-job">
+                    <strong>{{ $app->position }}</strong>
+                    <span>{{ $app->company }}{{ $app->location ? ' · '.$app->location : '' }}</span>
+                </span>
+                <span class="dash-status" data-status="{{ $app->status }}">{{ $app->status === 'Offer' ? 'Offer' : $app::LABELS[$app->status] }}</span>
+                <span class="dash-open">Mở</span>
+            </a>
+        @empty
+            <p class="dash-message">Chưa có hồ sơ. <a class="dash-link" href="{{ route('jobs.index') }}">Chọn tin tuyển dụng từ TopCV</a> hoặc <a class="dash-link" href="{{ route('applications.create') }}">thêm thủ công</a> để bắt đầu.</p>
+        @endforelse
+        @endif
     </section>
 </div>
 @endsection
