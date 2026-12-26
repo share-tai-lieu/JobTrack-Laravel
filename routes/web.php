@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\JobController;
+use App\Http\Controllers\OptimizationController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Middleware\ActiveAccount;
 use Illuminate\Support\Facades\Route;
@@ -19,10 +21,22 @@ Route::middleware('guest')->group(function () {
     }
 });
 Route::middleware(['auth', ActiveAccount::class])->group(function () {
+    require __DIR__.'/tracking.php';
+    Route::post('/applications/{application}/events', [ApplicationController::class, 'correct'])->name('events.correct');
+    Route::delete('/calendar/{interview}', [InterviewController::class, 'destroy'])->name('interviews.destroy');
+    Route::post('/versions/{version}/duplicate', [ResumeController::class, 'duplicate'])->name('versions.duplicate');
+    Route::get('/chat/history', [ChatController::class, 'history'])->name('chat.history');
+    Route::delete('/chat/history', [ChatController::class, 'clear'])->name('chat.clear');
+    Route::post('/chat', [ChatController::class, 'ask'])->middleware('throttle:20,1')->name('chat.ask');
+    Route::post('/optimizations/{draft}/suggest', [OptimizationController::class, 'suggest'])->whereUuid('draft')->middleware('throttle:10,1')->name('optimizations.suggest');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [ApplicationController::class, 'dashboard'])->name('dashboard');
     Route::get('/analytics', [ApplicationController::class, 'analytics'])->name('analytics');
     Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+    Route::get('/optimizations', [JobController::class, 'compare'])->name('optimizations.index');
+    Route::get('/optimizations/{draft}', [JobController::class, 'compare'])->whereUuid('draft')->name('optimizations.show');
+    Route::post('/optimizations', [OptimizationController::class, 'store'])->name('optimizations.store');
+    Route::post('/optimizations/{draft}/apply', [OptimizationController::class, 'apply'])->whereUuid('draft')->name('optimizations.apply');
     Route::get('/compare', [JobController::class, 'compare'])->name('jobs.compare');
     Route::get('/applications/trash', [ApplicationController::class, 'index'])->name('applications.trash');
     Route::post('/applications/{application}/restore', [ApplicationController::class, 'restore'])->name('applications.restore');
@@ -42,3 +56,6 @@ Route::middleware(['auth', ActiveAccount::class])->group(function () {
     Route::post('/applications/{application}/cv-links', [ResumeController::class, 'link'])->name('links.store');
     Route::post('/cv-links/{link}/submit', [ResumeController::class, 'submit'])->name('links.submit');
 });
+
+require __DIR__.'/account.php';
+require __DIR__.'/commerce.php';

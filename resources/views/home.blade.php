@@ -52,5 +52,5 @@
     <details><summary>Tôi có phải trả phí để bắt đầu?</summary><p>Bạn có thể tạo tài khoản, lưu hồ sơ, lập lịch phỏng vấn và quản lý CV miễn phí. Bản dùng thử này chưa mở bán gói Pro.</p></details>
     <details><summary>Tôi có thể khôi phục hồ sơ đã xóa không?</summary><p>Mở Thùng rác trên thanh điều hướng rồi chọn Khôi phục. Lịch và phiên bản CV liên quan vẫn được giữ lại.</p></details>
 </section>
-<footer class="wrap flex items-center justify-between"><x-brand/><a class="link" href="#overview">Về đầu trang <i data-lucide="arrow-up"></i></a></footer>
+<footer class="wrap flex items-center justify-between"><x-brand/><a class="link" href="/privacy">Quyền riêng tư</a><a class="link" href="/terms">Điều khoản</a><a class="link" href="#overview">Về đầu trang <i data-lucide="arrow-up"></i></a></footer>
 @endsection

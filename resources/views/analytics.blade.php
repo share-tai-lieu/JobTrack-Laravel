@@ -8,6 +8,11 @@
     $offerRate=$values['submitted']? $decimal($values['Offer']*100/$values['submitted']).'%':'—';
     $periods=['Tất cả'=>null,'30 ngày'=>$today->subDays(29),'90 ngày'=>$today->subDays(89),'1 năm'=>$today->subYearNoOverflow()->addDay()];
     $hasCustom = isset($filters['source']) || isset($filters['from']) || isset($filters['to']);
+    $targets = [
+        'weekly_applications' => ['Nộp hồ sơ · Tuần này', $activity->week],
+        'monthly_interviews' => ['Vào phỏng vấn · Tháng này', $activity->month_interviews],
+        'target_offers' => ['Nhận offer · Tháng này', $activity->month_offers],
+    ];
 @endphp
 <div class="jt-section jt-insights">
     <header class="sect-head">
@@ -75,10 +80,29 @@
             @endif
         </section>
         <section class="sect-box insights-activity">
-            <h2><i data-lucide="target"></i>Hoạt động gần đây</h2>
+            <header class="sect-tools sect-between">
+                <h2><i data-lucide="target"></i>Mục tiêu ứng tuyển</h2>
+                <details class="sect-popup insights-filter" @if($errors->hasAny(array_keys($targets))) open @endif>
+                    <summary class="sect-btn"><i data-lucide="pencil"></i>Đặt mục tiêu</summary>
+                    <div><form method="post" action="{{ route('goals.update') }}">
+                        @csrf @method('PUT')
+                        @foreach($targets as $name => [$label, $amount])
+                            <x-field type="number" min="1" max="2147483647" :name="$name" :label="$label" :value="$goals?->{$name}"/>
+                        @endforeach
+                        <small>Để trống để tắt từng mục tiêu.</small>
+                        <button class="sect-btn primary">Lưu mục tiêu</button>
+                    </form></div>
+                </details>
+            </header>
             <div>
-            @foreach([['Nộp hồ sơ · Tuần này',$activity->week],['Vào phỏng vấn · Tháng này',$activity->month_interviews],['Nhận offer · Tháng này',$activity->month_offers]] as [$label,$amount])
-                <div class="sect-tools sect-between"><span>{{ $label }}</span><strong>{{ $amount }}</strong></div>
+            @foreach($targets as $name => [$label, $amount])
+                <div class="sect-tools sect-between">
+                    <span>{{ $label }}</span>
+                    @if($goals?->{$name})
+                        <progress class="w-24 accent-blue-600" aria-label="{{ $label }}" max="{{ $goals->{$name} }}" value="{{ min($amount,$goals->{$name}) }}"></progress>
+                    @endif
+                    <strong>{{ $amount }}@if($goals?->{$name}) / {{ $goals->{$name} }}@endif</strong>
+                </div>
             @endforeach
             </div>
             <small>Tuần bắt đầu vào thứ Hai. Các số liệu này độc lập với bộ lọc ngày nộp.</small>

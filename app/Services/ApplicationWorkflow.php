@@ -75,6 +75,36 @@ class ApplicationWorkflow
         });
     }
 
+    public function correct(User $owner, string $id, array $input): void
+    {
+        Mutation::run($owner, 'correct.'.$id, $input, function ($data) use ($owner, $id) {
+            $app = $owner->applications()->lockForUpdate()->findOrFail($id);
+            Mutation::checkVersion($data['version'], $app->version);
+            $event = $app->effectiveEvents()->whereIn('kind', ['status_changed', 'response_received'])->findOrFail($data['event']);
+            $fix = ['corrects_id' => $event->id, 'reason' => $data['reason']];
+            if ($event->kind === 'status_changed') {
+                if ($event->to_status !== $app->status || $app->effectiveEvents()->where('kind', 'status_changed')->where('seq', '>', $event->seq)->exists()) {
+                    throw ValidationException::withMessages(['event' => 'Chỉ có thể hoàn tác lần chuyển trạng thái gần nhất.']);
+                }
+                $app->status = $event->from_status;
+                if ($app->status === 'Saved' && $app->applied_at) {
+                    if ($app->effectiveEvents()->where('kind', 'response_received')->exists() || $app->links()->whereNotNull('submitted_at')->exists()) {
+                        throw ValidationException::withMessages(['event' => 'Không thể bỏ ngày nộp khi còn phản hồi hoặc đã gửi CV.']);
+                    }
+                    $submitted = $app->effectiveEvents()->where('kind', 'submitted')->sole();
+                    $this->record($app, 'correction', ['corrects_id' => $submitted->id, 'reason' => $data['reason']]);
+                    $app->applied_at = null;
+                }
+                $fix += ['from_status' => $event->to_status, 'to_status' => $event->from_status];
+            }
+            $this->record($app, 'correction', $fix);
+            $app->version++;
+            $app->save();
+
+            return $id;
+        });
+    }
+
     public function trash(User $owner, string $id, array $data, bool $restore): void
     {
         Mutation::run($owner, ($restore ? 'restore.' : 'trash.').$id, $data, function ($data) use ($id, $owner, $restore) {
@@ -133,7 +163,7 @@ class ApplicationWorkflow
         }
     }
 
-    private function normalizeUrl(?string $url): ?string
+    public function normalizeUrl(?string $url): ?string
     {
         if (! $url) {
             return null;

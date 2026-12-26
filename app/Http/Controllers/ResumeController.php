@@ -57,6 +57,19 @@ class ResumeController extends Controller
         return view('resumes.show', compact('version'));
     }
 
+    public function duplicate(Request $request, string $version)
+    {
+        $owner = $request->user();
+        $id = Mutation::run($owner, 'duplicate.'.$version, $request->validate(['request_key' => 'required|uuid']), function () use ($owner, $version) {
+            $source = ResumeVersion::where('user_id', $owner->id)->findOrFail($version);
+            $copy = $owner->resumes()->create(['name' => mb_substr($source->resume->name, 0, 138).' · Bản sao']);
+
+            return $copy->versions()->create(['user_id' => $owner->id, 'number' => 1, 'origin' => 'duplicate', 'snapshot' => $source->snapshot])->id;
+        });
+
+        return to_route('versions.show', $id)->with('ok', 'Đã nhân bản thành CV riêng.');
+    }
+
     public function edit(Request $request, string $version)
     {
         $version = ResumeVersion::where('user_id', $request->user()->id)->with('resume')->findOrFail($version);

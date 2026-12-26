@@ -12,7 +12,10 @@
     @endif
     <x-field name="title" label="Tên vòng" placeholder="Ví dụ Vòng kỹ thuật" :value="$meeting?->title" required/>
     <x-field name="starts_at" label="Giờ bắt đầu tại nơi hẹn" type="datetime-local" :value="$meeting?->starts_at->tz($meeting->timezone)->format('Y-m-d\TH:i')" required/>
-    <x-field name="timezone" label="Múi giờ nơi hẹn" :options="['Asia/Ho_Chi_Minh'=>'Việt Nam (UTC+7)','Asia/Bangkok'=>'Bangkok (UTC+7)','Asia/Singapore'=>'Singapore (UTC+8)','Asia/Tokyo'=>'Tokyo (UTC+9)','Asia/Seoul'=>'Seoul (UTC+9)','UTC'=>'UTC']" :value="$meeting?->timezone" required/>
+    <x-field name="timezone" label="Múi giờ nơi hẹn" :options="['Asia/Ho_Chi_Minh'=>'Việt Nam (UTC+7)','Asia/Bangkok'=>'Bangkok (UTC+7)','Asia/Singapore'=>'Singapore (UTC+8)','Asia/Tokyo'=>'Tokyo (UTC+9)','Asia/Seoul'=>'Seoul (UTC+9)','UTC'=>'UTC'] + collect(DateTimeZone::listIdentifiers())->mapWithKeys(fn($tz)=>[$tz=>$tz])->all()" :value="$meeting?->timezone ?? auth()->user()->timezone" required/>
+    @if($errors->has('fold') || old('fold'))
+        <x-field name="fold" label="Giờ bị lặp khi đổi múi giờ" :options="[''=>'Chọn lần','first'=>'Lần đầu (trước khi đổi giờ)','second'=>'Lần sau (sau khi đổi giờ)']" required/>
+    @endif
     <div class="fields">
         <x-field name="duration_minutes" label="Số phút" type="number" min="1" max="1440" :value="$meeting?->duration_minutes??60" required/>
         <x-field name="format" label="Hình thức" :options="\App\Models\Interview::FORMATS" :value="$meeting?->format" required/>

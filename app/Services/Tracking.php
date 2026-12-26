@@ -44,7 +44,7 @@ class Tracking
         if ($metric = $filters['metric'] ?? null) {
             $query->whereNotNull('applied_at');
             if ($metric !== 'submitted') {
-                $query->whereHas('events', fn ($q) => $metric === 'response_received'
+                $query->whereHas('effectiveEvents', fn ($q) => $metric === 'response_received'
                     ? $q->where('kind', $metric)
                     : $q->where('kind', 'status_changed')->where('to_status', $metric));
             }
@@ -62,8 +62,8 @@ class Tracking
             ->where(fn ($q) => $q->where('next_action_at', '<=', $now->copy()->utc())
                 ->orWhere(fn ($q) => $q->where('status', 'Saved')->where('deadline_at', '<=', $limit))
                 ->orWhere(fn ($q) => $q->where('status', 'Applied')->where('applied_at', '<=', $waiting)
-                    ->whereDoesntHave('events', fn ($e) => $e->where('kind', 'response_received'))))
-            ->withExists(['events as responded' => fn ($e) => $e->where('kind', 'response_received')])->get();
+                    ->whereDoesntHave('effectiveEvents', fn ($e) => $e->where('kind', 'response_received'))))
+            ->withExists(['effectiveEvents as responded' => fn ($e) => $e->where('kind', 'response_received')])->get();
 
         return $rows->map(function ($app) use ($now, $limit, $waiting, $owner) {
             $reasons = [];

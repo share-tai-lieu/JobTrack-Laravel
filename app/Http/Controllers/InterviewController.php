@@ -78,7 +78,7 @@ class InterviewController extends Controller
             'request_key' => 'required|uuid', 'version' => $interview ? 'required|integer|min:1' : 'prohibited',
             'application_id' => 'required|uuid', 'title' => 'required|string|max:255',
             'starts_at' => 'required|date_format:Y-m-d\TH:i',
-            'timezone' => 'required|in:Asia/Ho_Chi_Minh,Asia/Bangkok,Asia/Tokyo,Asia/Singapore,Asia/Seoul,UTC',
+            'timezone' => 'required|timezone', 'fold' => 'nullable|in:first,second',
             'duration_minutes' => 'required|integer|min:1|max:1440', 'location' => 'nullable|string|max:2048',
             'format' => ['required', Rule::in(array_keys(Interview::FORMATS))],
             'preparation' => 'nullable|string|max:5000', 'notes' => 'nullable|string|max:5000',
@@ -93,7 +93,25 @@ class InterviewController extends Controller
                 Mutation::checkVersion($data['version'], $meeting->version);
                 $meeting->version++;
             }
-            $start = Carbon::parse($data['starts_at'], $data['timezone'])->utc();
+            $wall = Carbon::parse($data['starts_at'], 'UTC');
+            $zone = new \DateTimeZone($data['timezone']);
+            $offsets = array_unique(array_column($zone->getTransitions($wall->timestamp - 86400, $wall->timestamp + 86400), 'offset'));
+            $matches = [];
+            foreach ($offsets as $offset) {
+                $utc = $wall->copy()->subSeconds($offset);
+                if ($utc->copy()->tz($zone)->format('Y-m-d\TH:i') === $data['starts_at']) {
+                    $matches[$utc->timestamp] = $utc;
+                }
+            }
+            ksort($matches);
+            if (! $matches) {
+                throw ValidationException::withMessages(['starts_at' => 'Giờ này không tồn tại do đổi giờ mùa hè. Hãy chọn lại.']);
+            }
+            if (count($matches) > 1 && empty($data['fold'])) {
+                throw ValidationException::withMessages(['fold' => 'Giờ này có hai lần. Hãy chọn lần đầu hoặc lần sau.']);
+            }
+            $start = ($data['fold'] ?? null) === 'second' ? end($matches) : reset($matches);
+            unset($data['fold']);
             if ($data['status'] === 'Scheduled') {
                 if (! in_array($app->status, Application::ACTIVE, true)) {
                     throw ValidationException::withMessages(['application_id' => 'Hồ sơ đã kết thúc.']);
@@ -113,6 +131,21 @@ class InterviewController extends Controller
         });
 
         return to_route('calendar')->with('ok', 'Đã lưu lịch phỏng vấn.');
+    }
+
+    public function destroy(Request $request, string $interview)
+    {
+        $owner = $request->user();
+        $data = $request->validate(['version' => 'required|integer', 'request_key' => 'required|uuid', 'confirm' => 'accepted']);
+        Mutation::run($owner, 'meeting.remove.'.$interview, $data, function ($data) use ($owner, $interview) {
+            $meeting = Tracking::interviews($owner)->lockForUpdate()->findOrFail($interview);
+            Mutation::checkVersion($data['version'], $meeting->version);
+            $meeting->delete();
+
+            return $interview;
+        });
+
+        return to_route('calendar')->with('ok', 'Đã xóa lịch nhập nhầm.');
     }
 
     public function ics(Request $request, string $interview)

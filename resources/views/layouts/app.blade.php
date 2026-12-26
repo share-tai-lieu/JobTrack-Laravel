@@ -9,6 +9,7 @@
         ['calendar','calendar-days','Lịch phỏng vấn',request()->routeIs('calendar','interviews.*'),$interviewCount],
         ['resumes.index','file-text','Kho CV',request()->routeIs('resumes.*','versions.*'),null],
         ['analytics','trending-up','Phân tích',request()->routeIs('analytics'),null],
+        ['jobs.compare','file-check','Đối chiếu CV & JD',request()->routeIs('jobs.compare','optimizations.*'),null],
     ];
 @endphp
 <div class="workspace">
@@ -27,9 +28,6 @@
                         @if($count !== null)<small>{{ $count }}</small>@endif
                     </a>
                 @endforeach
-                <button type="button" class="jt-nav-item" data-panel="jt-tools" aria-label="Công cụ" title="Công cụ" @if(request()->routeIs('jobs.*')) aria-current="true" @endif>
-                    <i data-lucide="wrench"></i><span>Công cụ</span>
-                </button>
             </nav>
             <a class="jt-nav-item jt-trash" href="{{ route('applications.trash') }}" aria-label="Thùng rác" title="Thùng rác" @if(request()->routeIs('applications.trash')) aria-current="page" @endif>
                 <i data-lucide="trash-2"></i><span>Thùng rác</span>
@@ -50,21 +48,22 @@
         @endif
         @yield('content')
     </main>
+    @unless(request()->routeIs('jobs.compare','optimizations.*'))
     <button type="button" class="jt-ask" data-panel="jt-answers" aria-label="Hỏi AI"><i data-lucide="message-circle"></i><span>Hỏi AI</span></button>
-    <dialog class="jt-panel" id="jt-tools" aria-labelledby="jt-tools-title">
-        <header><h2 id="jt-tools-title">Công cụ</h2><button type="button" aria-label="Đóng" data-close-panel><i data-lucide="x"></i></button></header>
-        <a href="{{ route('jobs.index') }}"><i data-lucide="globe"></i>Nhập từ link · JD thực tế</a>
-        <a href="{{ route('jobs.compare') }}"><i data-lucide="file-text"></i>Đối chiếu CV &amp; JD</a>
-    </dialog>
+    @endunless
     <dialog class="jt-panel" id="jt-profile" aria-labelledby="jt-profile-title">
         <header><h2 id="jt-profile-title">Cài đặt tài khoản</h2><button type="button" aria-label="Đóng" data-close-panel><i data-lucide="x"></i></button></header>
         <strong>{{ $owner->name }}</strong>
         <p>{{ $owner->email }}<br>Múi giờ · {{ $owner->timezone }}</p>
+        <a href="/account"><i data-lucide="badge-check"></i>Tài khoản và bảo mật</a>
+        <a href="/orders"><i data-lucide="banknote"></i>Gói dịch vụ và giao dịch</a>
+        @if($owner->role === 'admin')<a href="/admin"><i data-lucide="sliders-horizontal"></i>Quản trị</a>@endif
+        <a href="{{ route('jobs.index') }}"><i data-lucide="globe"></i>Nhập từ link · JD thực tế</a>
         <form action="{{ route('logout') }}" method="post">@csrf<button class="btn ghost"><i data-lucide="log-out"></i>Đăng xuất</button></form>
     </dialog>
     <dialog class="jt-panel" id="jt-answers" aria-labelledby="jt-answers-title">
         <header><h2 id="jt-answers-title">Hỏi nhanh dữ liệu</h2><button type="button" aria-label="Đóng" data-close-panel><i data-lucide="x"></i></button></header>
-        <p>AI chưa kết nối. Chọn một câu hỏi để xem số liệu từ tài khoản của bạn.</p>
+        <a href="{{ route('chat.history') }}"><i data-lucide="message-circle"></i>Đặt câu hỏi và xem lịch sử</a>
         <a href="{{ route('calendar') }}"><i data-lucide="calendar-days"></i>Tôi còn bao nhiêu lịch phỏng vấn?<b>{{ $interviewCount }}</b></a>
         <a href="{{ route('applications.index') }}"><i data-lucide="briefcase-business"></i>Tôi đang theo dõi bao nhiêu hồ sơ?<b>{{ $applicationCount }}</b></a>
         <a href="{{ route('analytics') }}"><i data-lucide="trending-up"></i>Nguồn nào có nhiều hồ sơ vào phỏng vấn?</a>

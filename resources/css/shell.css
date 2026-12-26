@@ -12,7 +12,7 @@ html:has(.workspace) { font-size:16px; }
     --paper:#f8f9fb;
     min-height:100dvh;
     display:grid;
-    grid-template-columns:224px minmax(0,1fr);
+    grid-template-columns:222px minmax(0,1fr);
     background:var(--surface);
     color:var(--ink);
     font:400 14px/1.5 'Inter Variable', 'Segoe UI', sans-serif;
@@ -23,12 +23,12 @@ html:has(.workspace) { font-size:16px; }
 .jt-main .card h2 { font-size:16px; font-weight:600; }
 .workspace .btn { min-height:38px; font-size:14px; font-weight:600; padding:8px 14px; border-radius:8px; }
 .workspace .btn.ghost { font-weight:500; color:var(--ink); border-color:var(--line); }
-.jt-side { position:sticky; top:0; align-self:start; height:100dvh; display:flex; flex-direction:column; background:var(--paper); border-right:1px solid var(--line); padding:25px 14px; overflow-y:auto; }
+.jt-side { position:sticky; top:0; align-self:start; height:100dvh; display:flex; flex-direction:column; background:var(--paper); border-right:1px solid var(--line); padding:23px 14px 6px 12px; overflow-y:auto; }
 .jt-brand-row, .jt-account button, .jt-panel header { display:flex; align-items:center; justify-content:space-between; }
 .jt-toggle,.jt-panel header button { display:grid; place-items:center; height:34px; width:32px; color:var(--muted); border-radius:8px; }
 .jt-side svg.lucide { width:17px; height:17px; stroke-width:1.8; }
 .jt-side .jt-toggle svg { stroke-width:1.35; width:19px; height:19px; }
-#jt-links { display:flex; flex:1; flex-direction:column; margin-top:47px; gap:12px; }
+#jt-links { display:flex; flex:1; flex-direction:column; margin-top:48px; gap:12px; }
 .jt-side nav { display:grid; gap:4px; }
 .jt-nav-item { display:flex; align-items:center; gap:12px; width:100%; min-height:39px; border-radius:8px; padding:7px 14px; color:var(--muted); font-size:14px; font-weight:450; white-space:nowrap; }
 .jt-nav-item small { margin-left:auto; padding:0 7px; background:#dfe7ff; color:var(--primary); border-radius:6px; line-height:20px; font-size:12px; }

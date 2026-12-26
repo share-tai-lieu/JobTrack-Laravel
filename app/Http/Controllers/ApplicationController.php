@@ -10,6 +10,7 @@ use App\Services\ApplicationWorkflow;
 use App\Services\JobListings;
 use App\Services\Tracking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
@@ -39,7 +40,7 @@ class ApplicationController extends Controller
         }
         $waiting = (clone $query)->where('status', 'Applied')
             ->where('applied_at', '<=', now($owner->timezone)->subDays(7)->toDateString())
-            ->whereDoesntHave('events', fn ($events) => $events->where('kind', 'response_received'));
+            ->whereDoesntHave('effectiveEvents', fn ($events) => $events->where('kind', 'response_received'));
         $attention = $trash ? 0 : $waiting->count();
         if (! $trash && ! empty($filters['attention'])) {
             $query = $waiting;
@@ -70,6 +71,15 @@ class ApplicationController extends Controller
         $draft = isset($input['listing_url']) ? $listings->draft($input['listing_url']) : [];
 
         return view('applications.form', ['app' => new Application(['status' => 'Saved', ...$draft])]);
+    }
+
+    public function correct(Request $request, string $application)
+    {
+        $this->workflow->correct($request->user(), $application, $request->validate([
+            'request_key' => 'required|uuid', 'version' => 'required|integer', 'event' => 'required|uuid', 'reason' => 'required|string|max:500',
+        ]));
+
+        return to_route('applications.show', $application)->with('ok', 'Đã hiệu chỉnh lịch sử và cập nhật thống kê.');
     }
 
     public function show(Request $request, string $application)
@@ -174,7 +184,7 @@ class ApplicationController extends Controller
             $values[$metric] = Tracking::filtered($owner, [...$filters, 'metric' => $metric])->count();
         }
         // One event timestamp per application keeps repeated responses out of denominators.
-        $dates = ApplicationEvent::query()->where('user_id', $owner->id)
+        $dates = ApplicationEvent::query()->effective()->where('user_id', $owner->id)
             ->select('application_id')
             ->selectRaw("min(occurred_at) filter (where kind='response_received') as responded,
                 min(occurred_at) filter (where kind='status_changed' and to_status='Interview') as interviewed,
@@ -201,7 +211,9 @@ class ApplicationController extends Controller
             ])->first();
         $actions = Tracking::actions($owner);
 
-        return view('analytics', compact('filters', 'values', 'sources', 'timing', 'open', 'closed', 'today', 'activity', 'actions'));
+        $goals = DB::table('analytics_goals')->where('user_id', $owner->id)->first();
+
+        return view('analytics', compact('goals', 'filters', 'values', 'sources', 'timing', 'open', 'closed', 'today', 'activity', 'actions'));
     }
 
     private function filters(Request $request): array

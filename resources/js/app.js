@@ -8,7 +8,7 @@ import {
     Layers, LayoutDashboard, LayoutGrid, List, ListChecks, LogOut, MapPin,
     MessageCircle, PanelLeft, Pencil, Phone, Plus, Printer, RefreshCw,
     Search, SlidersHorizontal, Star, Target, Trash2, TrendingUp, Video,
-    Wrench, X, Zap,
+    FileCheck, Save, Upload, ChevronDown, X, Zap,
 } from 'lucide';
 import './shell.js';
 import './applications.js';
@@ -24,7 +24,7 @@ const icons = {
     Layers, LayoutDashboard, LayoutGrid, List, ListChecks, LogOut, MapPin,
     MessageCircle, PanelLeft, Pencil, Phone, Plus, Printer, RefreshCw,
     Search, SlidersHorizontal, Star, Target, Trash2, TrendingUp, Video,
-    Wrench, X, Zap,
+    FileCheck, Save, Upload, ChevronDown, X, Zap,
 };
 const renderIcons = () => createIcons({ icons });
 renderIcons();

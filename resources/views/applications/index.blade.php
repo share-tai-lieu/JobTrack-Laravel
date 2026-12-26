@@ -21,6 +21,7 @@
             <details class="ap-more">
                 <summary class="ap-button" aria-label="Thao tác khác"><i data-lucide="ellipsis"></i></summary>
                 <div>
+                    <a href="{{ route('applications.import.index') }}"><i data-lucide="files"></i>Nhập CSV</a>
                     <a href="{{ route('analytics') }}"><i data-lucide="chart-no-axes-combined"></i>Phân tích ứng tuyển</a>
                     <a href="{{ route('jobs.index') }}"><i data-lucide="globe"></i>JD thực tế</a>
                     <a href="{{ route('applications.trash') }}"><i data-lucide="trash-2"></i>Thùng rác</a>

@@ -96,8 +96,22 @@
         <section id="ap-activity">
             <h2><i data-lucide="history"></i>Lịch sử ứng tuyển</h2>
             <ol class="history">
+            @php($corrected = $app->events->pluck('corrects_id')->filter())
+            @php($lastChange = $app->events->whereNotIn('id',$corrected)->firstWhere('kind','status_changed'))
             @foreach($app->events as $event)
                 <li><b>{{ $event::LABELS[$event->kind] }}</b>
+                    @if($event->reason)<p>{{ $event->reason }}</p>@endif
+                    @if($corrected->contains($event->id))<small>Đã hiệu chỉnh</small>
+                    @elseif($event->kind==='response_received' || $lastChange?->is($event))
+                    <details><summary>Hoàn tác mốc nhập nhầm</summary>
+                        <form method="post" action="{{ route('events.correct',$app) }}" data-confirm="Hoàn tác mốc này và tính lại thống kê? Lịch đã hủy không tự mở lại.">
+                            <x-receipt :version="$app->version"/>
+                            <input type="hidden" name="event" value="{{ $event->id }}">
+                            <label class="field">Lý do<input name="reason" required maxlength="500"></label>
+                            <button class="btn ghost">Xác nhận hoàn tác</button>
+                        </form>
+                    </details>
+                    @endif
                     @if($event->from_status) <div>{{ $app::LABELS[$event->from_status] }} → {{ $app::LABELS[$event->to_status] }}</div> @endif
                     <small>{{ $event->effective_date?->format('d/m/Y')??$event->occurred_at->tz($zone)->format('d/m/Y H:i') }}</small>
                 </li>

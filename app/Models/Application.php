@@ -45,6 +45,14 @@ class Application extends Model
         return collect(array_slice($words, 0, 2))->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
     }
 
+    public function effectiveEvents(): HasMany
+    {
+        $events = $this->events();
+        $events->getQuery()->effective();
+
+        return $events;
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(ApplicationEvent::class);
